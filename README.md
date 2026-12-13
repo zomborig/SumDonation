@@ -24,12 +24,50 @@ The app is built on the [SumUp Android Reader SDK](https://developer.sumup.com/t
   battery and missing internet.
 - **Protected settings** – optionally behind an app PIN code or the phone's screen lock.
 
-## Requirements
+## What you need
 
-- Android 8.0 (API 26) or later, with internet access
-- A SumUp merchant account and a SumUp card reader (Air, Solo, …)
-- A SumUp **Affiliate Key** for the application ID `com.church.donationbox`,
-  from the [SumUp Dashboard](https://me.sumup.com/developers). It is built into the app (see *Building*).
+### Shopping and registration checklist
+
+| What | Where | Notes |
+|---|---|---|
+| Android phone or tablet | an old one is fine | Android 8.0 or later, Bluetooth, Wi-Fi or mobile data |
+| Charger and a stand / holder | any shop | the kiosk keeps the screen on, so keep the phone on the charger |
+| SumUp merchant account | [sumup.com](https://www.sumup.com) | free to register; payouts go to your organisation's bank account |
+| SumUp card reader | SumUp online shop | tested with **SumUp Solo Lite** (Bluetooth). One-time purchase |
+| SumUp Affiliate Key | [SumUp Dashboard → Developers](https://me.sumup.com/developers) | only if you build the app yourself (see below) |
+
+There is no monthly fee for the app. SumUp charges a fee per card payment; see SumUp's pricing for your country.
+
+### Step by step
+
+1. **Register a SumUp merchant account.**
+   Sign up on the SumUp website as your organisation (church, parish, association…).
+   SumUp verifies the account (identity of the representative, organisation details, bank account for payouts);
+   this can take a few days. Payments only work once the account is verified.
+2. **Buy a SumUp card reader.**
+   The app is tested and used with the **SumUp Solo Lite**. It connects to the phone over Bluetooth and accepts
+   chip and contactless cards as well as phone/watch payments.
+   Charge it fully before first use.
+3. **Get the app.**
+   - *Ready-made APK:* download it from this repository's **Releases** page. The Affiliate Key is already built in.
+   - *Build it yourself:* create an Affiliate Key in the
+     [SumUp Dashboard → Developers](https://me.sumup.com/developers) for the application ID
+     `com.church.donationbox`, then follow *Building* below.
+4. **Install the app on the phone.**
+   Copy the APK to the phone and open it. Android asks once to allow installing apps from this source
+   (e.g. the file manager or Drive) – allow it.
+5. **First start.**
+   Allow the permissions SumUp asks for (location, Bluetooth / nearby devices). Without them the card reader cannot be found.
+6. **Log in and pair the reader.**
+   In **Settings**, log in with your SumUp account, then open *Card reader settings* and pair the reader.
+7. **Configure and start.** Set the amounts, languages and kiosk options (see *Setup*), then tap **Kiosk mode**.
+
+Tips for unattended use:
+- The app keeps the screen on in kiosk mode. If you enable *Switch the screen off when idle*, the phone's own
+  screen timeout (Android settings → Display) decides how soon it then turns off.
+- Keep the card reader charged; it sleeps after a while. The app reconnects it regularly
+  (*Keep the card reader awake* in the settings).
+- Protect the settings with a PIN code (*Security*), so donors cannot change the amounts or log out.
 
 ## Setup
 

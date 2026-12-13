@@ -25,12 +25,53 @@ az app nem tárol kártyaadatot.
   alacsony töltöttségre és hiányzó internetre.
 - **Védett beállítások** – igény szerint PIN kóddal vagy a telefon képernyőzárával.
 
-## Feltételek
+## Mi kell hozzá?
 
-- Android 8.0 (API 26) vagy újabb, internetkapcsolattal
-- SumUp kereskedői fiók és SumUp kártyaolvasó (Air, Solo, …)
-- SumUp **Partner kulcs** (Affiliate Key) a `com.church.donationbox` alkalmazásazonosítóhoz,
-  a [SumUp Dashboard](https://me.sumup.com/developers) oldalról. Ez fordításkor beépül az appba (lásd *Fordítás*).
+### Beszerzési és regisztrációs lista
+
+| Mi | Hol | Megjegyzés |
+|---|---|---|
+| Androidos telefon vagy tablet | egy régi is megfelel | Android 8.0 vagy újabb, Bluetooth, Wi-Fi vagy mobilnet |
+| Töltő és telefontartó / állvány | bármely boltban | a kiosk ébren tartja a képernyőt, ezért a telefon legyen töltőn |
+| SumUp kereskedői fiók | [sumup.com](https://www.sumup.com) | a regisztráció ingyenes; a kifizetés a szervezet bankszámlájára érkezik |
+| SumUp kártyaolvasó | SumUp webshop | **SumUp Solo Lite**-tal tesztelve (Bluetooth). Egyszeri vásárlás |
+| SumUp Partner kulcs (Affiliate Key) | [SumUp Dashboard → Developers](https://me.sumup.com/developers) | csak ha saját maga fordítja az appot (lásd lent) |
+
+Az appnak nincs havidíja. A SumUp minden kártyás fizetés után díjat számol fel; ezt a SumUp adott országra
+vonatkozó díjszabása tartalmazza.
+
+### Lépésről lépésre
+
+1. **SumUp kereskedői fiók regisztrálása.**
+   Regisztráljon a SumUp weboldalán a szervezet (gyülekezet, plébánia, egyesület…) nevében.
+   A SumUp ellenőrzi a fiókot (a képviselő személyazonossága, a szervezet adatai, a kifizetési bankszámla);
+   ez néhány napig is eltarthat. Fizetni csak az ellenőrzött fiókkal lehet.
+2. **SumUp kártyaolvasó vásárlása.**
+   Az appot **SumUp Solo Lite** olvasóval teszteltük és használjuk. Bluetooth-on kapcsolódik a telefonhoz,
+   és elfogad chipes és érintéses kártyát, valamint
+   telefonos/órás fizetést. Első használat előtt töltse fel teljesen.
+3. **Az app beszerzése.**
+   - *Kész APK:* töltse le a tároló **Releases** oldaláról. A Partner kulcs már benne van.
+   - *Saját fordítás:* hozzon létre Partner kulcsot a
+     [SumUp Dashboard → Developers](https://me.sumup.com/developers) oldalon a `com.church.donationbox`
+     alkalmazásazonosítóhoz, majd kövesse a lenti *Fordítás* részt.
+4. **Az app telepítése a telefonra.**
+   Másolja az APK-t a telefonra, és nyissa meg. Az Android egyszer engedélyt kér az ebből a forrásból
+   (pl. fájlkezelő, Drive) történő telepítéshez – engedélyezze.
+5. **Első indítás.**
+   Engedélyezze a SumUp által kért jogosultságokat (helymeghatározás, Bluetooth / közeli eszközök).
+   Ezek nélkül az app nem találja meg a kártyaolvasót.
+6. **Bejelentkezés és az olvasó párosítása.**
+   A **Beállítások**ban jelentkezzen be a SumUp fiókjával, majd a *Kártyaolvasó beállítások* alatt párosítsa az olvasót.
+7. **Beállítás és indítás.** Állítsa be az összegeket, a nyelveket és a kiosk opciókat (lásd *Beállítás*),
+   majd koppintson a **Kirakat mód** gombra.
+
+Tippek felügyelet nélküli használathoz:
+- Kiosk módban az app ébren tartja a képernyőt. Ha bekapcsolja a *Képernyő kikapcsolása tétlenségnél*
+  opciót, utána a telefon saját képernyő-időkorlátja (Android beállítások → Kijelző) dönti el, mikor kapcsol ki.
+- Tartsa feltöltve a kártyaolvasót; egy idő után alvó módba megy. Az app rendszeresen újracsatlakoztatja
+  (*Kártyaolvasó ébrentartása* a beállításokban).
+- Védje a beállításokat PIN kóddal (*Biztonság*), hogy az adakozók ne tudják átírni az összegeket vagy kijelentkezni.
 
 ## Beállítás
 
