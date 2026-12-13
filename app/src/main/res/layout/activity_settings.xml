@@ -67,19 +67,6 @@
             android:hint="@string/display_name_hint"
             android:inputType="textCapWords" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/affiliate_id"
-            android:textSize="16sp" />
-
-        <EditText
-            android:id="@+id/editAffiliateKey"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/affiliate_id_hint"
-            android:inputType="text" />
-
         <Button
             android:id="@+id/button_login_logout"
             android:layout_width="match_parent"

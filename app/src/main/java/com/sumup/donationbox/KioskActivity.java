@@ -325,15 +325,14 @@ public class KioskActivity extends BaseActivity {
     }
 
     /**
-     * Opens the SumUp login screen with the affiliate key saved in the settings.
+     * Opens the SumUp login screen with the affiliate key built into the app.
      */
     private void requestLogin() {
         if (mLoginInProgress) {
             return;
         }
 
-        SharedPreferences prefs = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE);
-        String affiliateKey = prefs.getString(SettingsActivity.KEY_AFFILIATE_ID, "").trim();
+        String affiliateKey = BuildConfig.SUMUP_AFFILIATE_KEY;
 
         if (affiliateKey.isEmpty()) {
             showMessage(getString(R.string.affiliate_id_not_set));

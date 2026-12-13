@@ -30,12 +30,12 @@ az app nem tárol kártyaadatot.
 - Android 8.0 (API 26) vagy újabb, internetkapcsolattal
 - SumUp kereskedői fiók és SumUp kártyaolvasó (Air, Solo, …)
 - SumUp **Partner kulcs** (Affiliate Key) a `com.church.donationbox` alkalmazásazonosítóhoz,
-  a [SumUp Dashboard](https://me.sumup.com/developers) oldalról
+  a [SumUp Dashboard](https://me.sumup.com/developers) oldalról. Ez fordításkor beépül az appba (lásd *Fordítás*).
 
 ## Beállítás
 
 1. Telepítse az appot, és nyissa meg a **Beállítások**at. Minden változtatás azonnal mentődik.
-2. **SumUp fiók** – adja meg a Partner kulcsot, majd koppintson a **Bejelentkezés** gombra.
+2. **SumUp fiók** – koppintson a **Bejelentkezés** gombra.
 3. **Kártyaolvasó** – a *Kártyaolvasó beállítások* alatt párosítsa a SumUp olvasót.
 4. **Adomány összegek** – állítsa be a három összeget és a gombok színét.
 5. **Általános** – válassza ki a fő nyelvet és a köszönő képernyő további nyelveit.
@@ -52,6 +52,13 @@ Ha a beállítások védettek, megnyitásukkor az app kéri a PIN kódot vagy a 
 Elfelejtett PIN kódot csak az app adatainak törlésével lehet visszaállítani (Android beállítások).
 
 ## Fordítás
+
+Fordítás előtt írja be a Partner kulcsot a projekt gyökerében lévő `local.properties` fájlba.
+Ezt a fájlt a git figyelmen kívül hagyja, így a kulcs sosem kerül a tárolóba:
+
+```
+sumup.affiliateKey=AZ-ÖN-PARTNER-KULCSA
+```
 
 A projekt Gradle-t és Javát használ. JDK 17 ajánlott (újabb JDK-val ez az Android Gradle Plugin
 verzió nem működik):

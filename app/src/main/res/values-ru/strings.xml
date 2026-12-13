@@ -16,11 +16,7 @@
     <string name="enter_amount">Введите сумму</string>
     <string name="button_2_amount">Сумма кнопки 2:</string>
     <string name="button_3_amount">Сумма кнопки 3:</string>
-    <string name="affiliate_id">Партнёрский ключ (Affiliate Key)</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Партнёрский ключ выглядит недействительным</string>
     <string name="affiliate_id_not_set">Партнёрский ключ не задан</string>
-    <string name="affiliate_id_changed">Партнёрский ключ обновлён, требуется повторный вход!</string>
     <string name="kiosk_tap_to_login">Вход в SumUp не выполнен. Нажмите на сумму, чтобы войти.</string>
     <string name="kiosk_exit_hint">Чтобы выйти, долго удерживайте нижний край экрана.</string>
     <string name="payment_no_data">Платёж не вернул данных.</string>

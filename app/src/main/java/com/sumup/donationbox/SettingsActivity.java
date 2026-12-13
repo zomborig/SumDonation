@@ -25,7 +25,8 @@ import com.sumup.merchant.reader.api.SumUpLogin;
 /**
  * Settings, in sections: SumUp account, card reader, donation amounts, kiosk mode.
  * Login/logout, the card reader page and the switches act immediately;
- * the Save button stores the display name, the affiliate key, the amounts and the button colours.
+ * the other settings are saved as soon as they are changed.
+ * The SumUp affiliate key is built into the app (local.properties, see app/build.gradle).
  */
 public class SettingsActivity extends BaseActivity {
 
@@ -35,7 +36,6 @@ public class SettingsActivity extends BaseActivity {
     private EditText editAmount1;
     private EditText editAmount2;
     private EditText editAmount3;
-    private EditText editAffiliateKey;
     private EditText editDisplayName;
     private TextView textAccountStatus;
     private Button loginLogoutButton;
@@ -78,15 +78,12 @@ public class SettingsActivity extends BaseActivity {
     public static final String KEY_COLOR_3 = "color_3";
     public static final String KEY_COLOR_OTHER = "color_other";
 
-    public static final String KEY_AFFILIATE_ID = "affiliate_id";
     public static final String KEY_DISPLAY_NAME = "display_name";
 
     // Default values
     public static final String DEFAULT_AMOUNT_1 = "500";
     public static final String DEFAULT_AMOUNT_2 = "1000";
     public static final String DEFAULT_AMOUNT_3 = "3000";
-
-    private String currentAffiliateKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,7 +94,6 @@ public class SettingsActivity extends BaseActivity {
         editAmount1 = findViewById(R.id.edit_amount_1);
         editAmount2 = findViewById(R.id.edit_amount_2);
         editAmount3 = findViewById(R.id.edit_amount_3);
-        editAffiliateKey = findViewById(R.id.editAffiliateKey);
         editDisplayName = findViewById(R.id.edit_display_name);
         textAccountStatus = findViewById(R.id.text_account_status);
         loginLogoutButton = findViewById(R.id.button_login_logout);
@@ -116,7 +112,6 @@ public class SettingsActivity extends BaseActivity {
         if (savedInstanceState == null) {
             loadSavedValues();
         } else {
-            currentAffiliateKey = getPrefs().getString(KEY_AFFILIATE_ID, "");
             int[] saved = savedInstanceState.getIntArray(STATE_COLORS);
             if (saved != null && saved.length == colors.length) {
                 colors = saved;
@@ -160,13 +155,6 @@ public class SettingsActivity extends BaseActivity {
             getPrefs().edit().putString(KEY_DISPLAY_NAME, text.trim()).apply();
             updateAccountSection();
         }));
-
-        // Affiliate key: saved when the field is left (a changed key logs out, so not per letter)
-        editAffiliateKey.setOnFocusChangeListener((v, hasFocus) -> {
-            if (!hasFocus) {
-                commitAffiliateKey();
-            }
-        });
 
         autoStartSwitch.setChecked(getPrefs().getBoolean(KEY_AUTO_START_KIOSK, false));
         autoStartSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
@@ -244,35 +232,6 @@ public class SettingsActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        updateAccountSection();
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        commitAffiliateKey();
-    }
-
-    /**
-     * Saves the affiliate key if it was changed. A different key belongs to another app
-     * registration, so the current SumUp session is ended.
-     */
-    private void commitAffiliateKey() {
-        String affiliateKey = editAffiliateKey.getText().toString().trim();
-        if (affiliateKey.equals(currentAffiliateKey)) {
-            return;
-        }
-        if (!affiliateKey.isEmpty() && !validateInputString(affiliateKey)) {
-            editAffiliateKey.setError(getText(R.string.invalid_affiliate_id_input));
-            return;
-        }
-        editAffiliateKey.setError(null);
-        getPrefs().edit().putString(KEY_AFFILIATE_ID, affiliateKey).apply();
-        currentAffiliateKey = affiliateKey;
-        if (SumUpAPI.isLoggedIn()) {
-            SumUpAPI.logout();
-            Toast.makeText(this, getText(R.string.affiliate_id_changed), Toast.LENGTH_SHORT).show();
-        }
         updateAccountSection();
     }
 
@@ -567,8 +526,7 @@ public class SettingsActivity extends BaseActivity {
     private void login() {
         // Please go to https://me.sumup.com/developers to get your Affiliate Key by entering the
         // application ID of your app (com.church.donationbox, see applicationId in app/build.gradle)
-        commitAffiliateKey(); // a key typed just now is used at once
-        String savedKey = getPrefs().getString(KEY_AFFILIATE_ID, "").trim();
+        String savedKey = BuildConfig.SUMUP_AFFILIATE_KEY;
 
         if (savedKey.isEmpty()) {
             Toast.makeText(this, getString(R.string.affiliate_id_not_set), Toast.LENGTH_SHORT).show();
@@ -616,13 +574,11 @@ public class SettingsActivity extends BaseActivity {
         String amount2 = prefs.getString(KEY_AMOUNT_2, DEFAULT_AMOUNT_2);
         String amount3 = prefs.getString(KEY_AMOUNT_3, DEFAULT_AMOUNT_3);
 
-        this.currentAffiliateKey = prefs.getString(KEY_AFFILIATE_ID, "");
 
         // Set values to EditText fields
         editAmount1.setText(amount1);
         editAmount2.setText(amount2);
         editAmount3.setText(amount3);
-        editAffiliateKey.setText(currentAffiliateKey);
         editDisplayName.setText(prefs.getString(KEY_DISPLAY_NAME, ""));
 
         loadSavedColors();
@@ -640,13 +596,5 @@ public class SettingsActivity extends BaseActivity {
         } catch (NumberFormatException e) {
             return false;
         }
-    }
-
-    private boolean validateInputString(String valueStr) {
-        if (valueStr.trim().isEmpty()) {
-            return false;
-        }
-
-        return !valueStr.trim().matches(".*\\s.*"); // no whitespace inside
     }
 }

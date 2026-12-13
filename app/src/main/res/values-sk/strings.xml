@@ -16,11 +16,7 @@
     <string name="enter_amount">Zadajte sumu</string>
     <string name="button_2_amount">Suma tlačidla 2:</string>
     <string name="button_3_amount">Suma tlačidla 3:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate Key sa zdá byť neplatný</string>
     <string name="affiliate_id_not_set">Affiliate Key nie je nastavený</string>
-    <string name="affiliate_id_changed">Affiliate Key bol aktualizovaný, je potrebné sa znova prihlásiť!</string>
     <string name="kiosk_tap_to_login">Nie ste prihlásení do SumUp. Klepnutím na sumu sa prihlásite.</string>
     <string name="kiosk_exit_hint">Na ukončenie dlho stlačte spodný okraj obrazovky.</string>
     <string name="payment_no_data">Platba nevrátila žiadne údaje.</string>

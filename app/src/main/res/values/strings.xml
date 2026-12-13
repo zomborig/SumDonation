@@ -16,11 +16,7 @@
     <string name="enter_amount">Enter amount</string>
     <string name="button_2_amount">Button 2 Amount:</string>
     <string name="button_3_amount">Button 3 Amount:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate key seems to be invalid</string>
     <string name="affiliate_id_not_set">Affiliate KEY is not set</string>
-    <string name="affiliate_id_changed">Affiliate Key updated, re-login required!</string>
     <string name="kiosk_tap_to_login">Not logged in to SumUp. Tap an amount to log in.</string>
     <string name="kiosk_exit_hint">Long press the bottom edge of the screen to exit.</string>
     <string name="payment_no_data">The payment returned no data.</string>

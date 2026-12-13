@@ -16,11 +16,7 @@
     <string name="enter_amount">Εισαγάγετε ποσό</string>
     <string name="button_2_amount">Ποσό κουμπιού 2:</string>
     <string name="button_3_amount">Ποσό κουμπιού 3:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Το Affiliate Key φαίνεται μη έγκυρο</string>
     <string name="affiliate_id_not_set">Το Affiliate Key δεν έχει οριστεί</string>
-    <string name="affiliate_id_changed">Το Affiliate Key ενημερώθηκε, απαιτείται νέα σύνδεση!</string>
     <string name="kiosk_tap_to_login">Δεν έχετε συνδεθεί στο SumUp. Πατήστε ένα ποσό για να συνδεθείτε.</string>
     <string name="kiosk_exit_hint">Πατήστε παρατεταμένα το κάτω άκρο της οθόνης για έξοδο.</string>
     <string name="payment_no_data">Η πληρωμή δεν επέστρεψε δεδομένα.</string>

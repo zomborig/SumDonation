@@ -1,5 +1,18 @@
 apply plugin: 'com.android.application'
 
+// SumUp affiliate key: read from local.properties (ignored by git), never from the repository.
+// Add this line to local.properties in the project root:
+//   sumup.affiliateKey=YOUR-AFFILIATE-KEY
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def sumupAffiliateKey = (localProps.getProperty('sumup.affiliateKey') ?: '').trim()
+if (sumupAffiliateKey.isEmpty()) {
+    logger.warn('WARNING: sumup.affiliateKey is not set in local.properties - SumUp login will not work.')
+}
+
 android {
     compileSdkVersion 33
 
@@ -9,6 +22,8 @@ android {
         targetSdkVersion 33
         versionCode 1
         versionName "5.0.3" // You can update this as you release new versions
+
+        buildConfigField 'String', 'SUMUP_AFFILIATE_KEY', "\"${sumupAffiliateKey.replace('\\', '\\\\').replace('"', '\\"')}\""
     }
 
     packagingOptions {

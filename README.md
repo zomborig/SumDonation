@@ -29,12 +29,12 @@ The app is built on the [SumUp Android Reader SDK](https://developer.sumup.com/t
 - Android 8.0 (API 26) or later, with internet access
 - A SumUp merchant account and a SumUp card reader (Air, Solo, …)
 - A SumUp **Affiliate Key** for the application ID `com.church.donationbox`,
-  from the [SumUp Dashboard](https://me.sumup.com/developers)
+  from the [SumUp Dashboard](https://me.sumup.com/developers). It is built into the app (see *Building*).
 
 ## Setup
 
 1. Install the app and open **Settings**. Every change is saved immediately.
-2. **SumUp account** – enter the Affiliate Key, then tap **Log in**.
+2. **SumUp account** – tap **Log in**.
 3. **Card reader** – open *Card reader settings* and pair your SumUp reader.
 4. **Donation amounts** – set the three amounts and their button colours.
 5. **General** – choose the main language and any additional languages for the thank-you screen.
@@ -51,6 +51,13 @@ If the settings are protected, the PIN code or screen lock is asked when opening
 A forgotten PIN code can only be reset by clearing the app's data in the Android settings.
 
 ## Building
+
+Before building, add the Affiliate Key to `local.properties` in the project root.
+This file is ignored by git, so the key never ends up in the repository:
+
+```
+sumup.affiliateKey=YOUR-AFFILIATE-KEY
+```
 
 The project uses Gradle and Java. JDK 17 is recommended (newer JDKs do not work with this
 Android Gradle Plugin version):

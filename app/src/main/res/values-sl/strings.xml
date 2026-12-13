@@ -16,11 +16,7 @@
     <string name="enter_amount">Vnesite znesek</string>
     <string name="button_2_amount">Znesek gumba 2:</string>
     <string name="button_3_amount">Znesek gumba 3:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate Key je videti neveljaven</string>
     <string name="affiliate_id_not_set">Affiliate Key ni nastavljen</string>
-    <string name="affiliate_id_changed">Affiliate Key je posodobljen, potrebna je ponovna prijava!</string>
     <string name="kiosk_tap_to_login">Niste prijavljeni v SumUp. Za prijavo se dotaknite zneska.</string>
     <string name="kiosk_exit_hint">Za izhod dolgo pritisnite spodnji rob zaslona.</string>
     <string name="payment_no_data">Plačilo ni vrnilo podatkov.</string>

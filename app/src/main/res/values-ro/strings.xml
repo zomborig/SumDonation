@@ -16,11 +16,7 @@
     <string name="enter_amount">Introduceți suma</string>
     <string name="button_2_amount">Suma butonului 2:</string>
     <string name="button_3_amount">Suma butonului 3:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate Key pare să fie invalid</string>
     <string name="affiliate_id_not_set">Affiliate Key nu este setat</string>
-    <string name="affiliate_id_changed">Affiliate Key a fost actualizat, este necesară o nouă autentificare!</string>
     <string name="kiosk_tap_to_login">Nu sunteți autentificat în SumUp. Atingeți o sumă pentru a vă autentifica.</string>
     <string name="kiosk_exit_hint">Țineți apăsat pe marginea de jos a ecranului pentru a ieși.</string>
     <string name="payment_no_data">Plata nu a returnat date.</string>

@@ -16,11 +16,7 @@
     <string name="enter_amount">Wpisz kwotę</string>
     <string name="button_2_amount">Kwota przycisku 2:</string>
     <string name="button_3_amount">Kwota przycisku 3:</string>
-    <string name="affiliate_id">Klucz Affiliate</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Klucz Affiliate wydaje się nieprawidłowy</string>
     <string name="affiliate_id_not_set">Klucz Affiliate nie jest ustawiony</string>
-    <string name="affiliate_id_changed">Klucz Affiliate zaktualizowany, wymagane ponowne logowanie!</string>
     <string name="kiosk_tap_to_login">Nie zalogowano do SumUp. Dotknij kwoty, aby się zalogować.</string>
     <string name="kiosk_exit_hint">Aby wyjść, przytrzymaj dolną krawędź ekranu.</string>
     <string name="payment_no_data">Płatność nie zwróciła żadnych danych.</string>

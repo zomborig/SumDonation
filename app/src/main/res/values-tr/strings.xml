@@ -16,11 +16,7 @@
     <string name="enter_amount">Tutar girin</string>
     <string name="button_2_amount">2. düğme tutarı:</string>
     <string name="button_3_amount">3. düğme tutarı:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate Key geçersiz görünüyor</string>
     <string name="affiliate_id_not_set">Affiliate Key ayarlanmamış</string>
-    <string name="affiliate_id_changed">Affiliate Key güncellendi, yeniden giriş yapmanız gerekiyor!</string>
     <string name="kiosk_tap_to_login">SumUp\'a giriş yapılmadı. Giriş yapmak için bir tutara dokunun.</string>
     <string name="kiosk_exit_hint">Çıkmak için ekranın alt kenarına uzun basın.</string>
     <string name="payment_no_data">Ödeme herhangi bir veri döndürmedi.</string>

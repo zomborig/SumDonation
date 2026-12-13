@@ -16,11 +16,7 @@
     <string name="enter_amount">Introduzca el importe</string>
     <string name="button_2_amount">Importe del botón 2:</string>
     <string name="button_3_amount">Importe del botón 3:</string>
-    <string name="affiliate_id">Clave de afiliado</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">La clave de afiliado parece no ser válida</string>
     <string name="affiliate_id_not_set">La clave de afiliado no está configurada</string>
-    <string name="affiliate_id_changed">Clave de afiliado actualizada, ¡es necesario volver a iniciar sesión!</string>
     <string name="kiosk_tap_to_login">Sesión de SumUp no iniciada. Toque un importe para iniciar sesión.</string>
     <string name="kiosk_exit_hint">Mantenga pulsado el borde inferior de la pantalla para salir.</string>
     <string name="payment_no_data">El pago no devolvió ningún dato.</string>

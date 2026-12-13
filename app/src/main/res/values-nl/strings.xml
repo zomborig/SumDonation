@@ -16,11 +16,7 @@
     <string name="enter_amount">Voer bedrag in</string>
     <string name="button_2_amount">Bedrag knop 2:</string>
     <string name="button_3_amount">Bedrag knop 3:</string>
-    <string name="affiliate_id">Affiliate-sleutel</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">De affiliate-sleutel lijkt ongeldig</string>
     <string name="affiliate_id_not_set">Affiliate-sleutel is niet ingesteld</string>
-    <string name="affiliate_id_changed">Affiliate-sleutel bijgewerkt, opnieuw inloggen vereist!</string>
     <string name="kiosk_tap_to_login">Niet ingelogd bij SumUp. Tik op een bedrag om in te loggen.</string>
     <string name="kiosk_exit_hint">Houd de onderrand van het scherm lang ingedrukt om af te sluiten.</string>
     <string name="payment_no_data">De betaling heeft geen gegevens teruggegeven.</string>

@@ -16,11 +16,7 @@
     <string name="enter_amount">Betrag eingeben</string>
     <string name="button_2_amount">Betrag Schaltfläche 2:</string>
     <string name="button_3_amount">Betrag Schaltfläche 3:</string>
-    <string name="affiliate_id">Affiliate-Schlüssel</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Der Affiliate-Schlüssel scheint ungültig zu sein</string>
     <string name="affiliate_id_not_set">Affiliate-Schlüssel ist nicht festgelegt</string>
-    <string name="affiliate_id_changed">Affiliate-Schlüssel aktualisiert, erneute Anmeldung erforderlich!</string>
     <string name="kiosk_tap_to_login">Nicht bei SumUp angemeldet. Tippen Sie auf einen Betrag, um sich anzumelden.</string>
     <string name="kiosk_exit_hint">Zum Beenden den unteren Bildschirmrand lange gedrückt halten.</string>
     <string name="payment_no_data">Die Zahlung hat keine Daten zurückgegeben.</string>

@@ -16,11 +16,7 @@
     <string name="enter_amount">Skriv inn beløp</string>
     <string name="button_2_amount">Beløp for knapp 2:</string>
     <string name="button_3_amount">Beløp for knapp 3:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate Key ser ut til å være ugyldig</string>
     <string name="affiliate_id_not_set">Affiliate Key er ikke angitt</string>
-    <string name="affiliate_id_changed">Affiliate Key er oppdatert, du må logge inn på nytt!</string>
     <string name="kiosk_tap_to_login">Du er ikke logget inn på SumUp. Trykk på et beløp for å logge inn.</string>
     <string name="kiosk_exit_hint">Trykk lenge på nedre kant av skjermen for å avslutte.</string>
     <string name="payment_no_data">Betalingen returnerte ingen data.</string>

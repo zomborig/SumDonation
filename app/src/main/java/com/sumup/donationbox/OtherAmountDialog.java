@@ -2,6 +2,7 @@ package com.sumup.donationbox;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.res.Configuration;
 import android.graphics.Typeface;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -32,18 +33,42 @@ final class OtherAmountDialog {
 
     static void show(Activity activity, String currencyCode, OnAmount onAmount) {
         StringBuilder digits = new StringBuilder();
-
-        LinearLayout root = new LinearLayout(activity);
-        root.setOrientation(LinearLayout.VERTICAL);
+        boolean landscape = activity.getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE;
+        int screenHeight = activity.getResources().getDisplayMetrics().heightPixels;
         int pad = dp(activity, 16);
-        root.setPadding(pad, pad, pad, 0);
+
+        // Portrait: title, amount and keypad under each other.
+        // Landscape: the screen is too low for that, so title, amount and Cancel are on the left
+        // and the keypad on the right.
+        LinearLayout root = new LinearLayout(activity);
+        root.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        root.setPadding(pad, pad, pad, landscape ? pad : 0);
+
+        LinearLayout infoPanel = root;
+        if (landscape) {
+            infoPanel = new LinearLayout(activity);
+            infoPanel.setOrientation(LinearLayout.VERTICAL);
+            infoPanel.setGravity(Gravity.CENTER);
+            infoPanel.setPadding(0, 0, pad, 0);
+            root.addView(infoPanel, new LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1f));
+
+            TextView title = new TextView(activity);
+            title.setText(R.string.other_amount);
+            title.setGravity(Gravity.CENTER);
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+            infoPanel.addView(title);
+        }
 
         TextView display = new TextView(activity);
         display.setGravity(Gravity.CENTER);
         display.setTextSize(TypedValue.COMPLEX_UNIT_SP, 40);
         display.setTypeface(Typeface.DEFAULT_BOLD);
-        display.setPadding(0, 0, 0, pad);
-        root.addView(display);
+        display.setMaxLines(1);
+        display.setPadding(0, landscape ? pad : 0, 0, pad);
+        infoPanel.addView(display, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         Runnable refresh = () -> display.setText(digits.length() == 0 ? "–"
                 : AmountFormat.format(activity, new BigDecimal(digits.toString()), currencyCode));
@@ -51,14 +76,32 @@ final class OtherAmountDialog {
 
         GridLayout grid = new GridLayout(activity);
         grid.setColumnCount(3);
-        root.addView(grid, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(grid, landscape
+                ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.4f)
+                : new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle(R.string.other_amount)
-                .setView(root)
-                .setNegativeButton(android.R.string.cancel, null)
-                .create();
+        AlertDialog.Builder builder = new AlertDialog.Builder(activity).setView(root);
+        if (!landscape) {
+            builder.setTitle(R.string.other_amount)
+                    .setNegativeButton(android.R.string.cancel, null);
+        }
+        AlertDialog dialog = builder.create();
+
+        if (landscape) {
+            Button cancel = new Button(activity);
+            cancel.setText(android.R.string.cancel);
+            cancel.setAllCaps(false);
+            cancel.setOnClickListener(v -> dialog.dismiss());
+            infoPanel.addView(cancel, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        }
+
+        // Key height: as large as fits on the screen (4 rows), at most 72 dp, at least 40 dp.
+        // The reserve covers the dialog's margins and, in portrait, the title, amount and Cancel.
+        int reserve = landscape ? dp(activity, 96) : dp(activity, 280);
+        int keyHeight = Math.max(dp(activity, 40),
+                Math.min(dp(activity, 72), (screenHeight - reserve) / 4));
 
         String[] keys = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"};
         for (String key : keys) {
@@ -69,7 +112,7 @@ final class OtherAmountDialog {
             GridLayout.LayoutParams params = new GridLayout.LayoutParams(
                     GridLayout.spec(GridLayout.UNDEFINED, 1f), GridLayout.spec(GridLayout.UNDEFINED, 1f));
             params.width = 0;
-            params.height = dp(activity, 72);
+            params.height = keyHeight;
             button.setLayoutParams(params);
 
             button.setOnClickListener(v -> {
@@ -99,6 +142,12 @@ final class OtherAmountDialog {
         }
         dialog.show();
         if (dialog.getWindow() != null) {
+            if (landscape) {
+                // Use most of the width, so the keypad keys stay large
+                dialog.getWindow().setLayout(
+                        Math.round(activity.getResources().getDisplayMetrics().widthPixels * 0.9f),
+                        WindowManager.LayoutParams.WRAP_CONTENT);
+            }
             dialog.getWindow().getDecorView().setSystemUiVisibility(
                     activity.getWindow().getDecorView().getSystemUiVisibility());
             dialog.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);

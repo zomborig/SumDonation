@@ -16,11 +16,7 @@
     <string name="enter_amount">Saisir le montant</string>
     <string name="button_2_amount">Montant du bouton 2 :</string>
     <string name="button_3_amount">Montant du bouton 3 :</string>
-    <string name="affiliate_id">Clé d\'affiliation</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">La clé d\'affiliation semble invalide</string>
     <string name="affiliate_id_not_set">La clé d\'affiliation n\'est pas définie</string>
-    <string name="affiliate_id_changed">Clé d\'affiliation mise à jour, reconnexion requise !</string>
     <string name="kiosk_tap_to_login">Non connecté à SumUp. Appuyez sur un montant pour vous connecter.</string>
     <string name="kiosk_exit_hint">Appuyez longuement sur le bord inférieur de l\'écran pour quitter.</string>
     <string name="payment_no_data">Le paiement n\'a renvoyé aucune donnée.</string>

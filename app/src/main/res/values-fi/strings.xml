@@ -16,11 +16,7 @@
     <string name="enter_amount">Anna summa</string>
     <string name="button_2_amount">Painikkeen 2 summa:</string>
     <string name="button_3_amount">Painikkeen 3 summa:</string>
-    <string name="affiliate_id">Affiliate Key</string>
-    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
-    <string name="invalid_affiliate_id_input">Affiliate Key vaikuttaa virheelliseltä</string>
     <string name="affiliate_id_not_set">Affiliate Key ei ole asetettu</string>
-    <string name="affiliate_id_changed">Affiliate Key päivitetty, kirjaudu sisään uudelleen!</string>
     <string name="kiosk_tap_to_login">Et ole kirjautunut SumUpiin. Kirjaudu napauttamalla summaa.</string>
     <string name="kiosk_exit_hint">Poistu painamalla näytön alareunaa pitkään.</string>
     <string name="payment_no_data">Maksu ei palauttanut tietoja.</string>
