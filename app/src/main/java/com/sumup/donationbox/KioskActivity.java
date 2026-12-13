@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowManager;
@@ -45,6 +47,18 @@ public class KioskActivity extends Activity {
     // True after the user cancelled the login, so onResume does not reopen it in a loop.
     // Tapping an amount button asks for the login again.
     private boolean mLoginDeclined = false;
+
+    // How often the card reader connection is refreshed while the kiosk is on screen
+    private static final long PREPARE_READER_INTERVAL_MS = 5 * 60 * 1000L;
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
+    private final Runnable mPrepareReaderTask = new Runnable() {
+        @Override
+        public void run() {
+            prepareCardReader();
+            mHandler.postDelayed(this, PREPARE_READER_INTERVAL_MS);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -299,6 +313,15 @@ public class KioskActivity extends Activity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        // Coming back to the kiosk (e.g. screen switched on again): ask for the login again
+        // even if it was cancelled earlier. A cancel on the login screen that just closed is
+        // delivered after this in onActivityResult, so it is not reopened in a loop.
+        mLoginDeclined = false;
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         // Re-apply kiosk mode in case it was lost
@@ -310,6 +333,30 @@ public class KioskActivity extends Activity {
         // The SumUp session may have expired while the device was idle (e.g. a week between uses)
         if (!SumUpAPI.isLoggedIn() && !mLoginDeclined) {
             requestLogin();
+        }
+
+        // Wake up / connect the card reader now and then periodically while the kiosk is shown
+        mHandler.removeCallbacks(mPrepareReaderTask);
+        mHandler.post(mPrepareReaderTask);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        mHandler.removeCallbacks(mPrepareReaderTask);
+    }
+
+    /**
+     * Connects the card reader ahead of a payment, so it is ready when a donor taps an amount.
+     * Only possible when logged in and a card reader has been set up before.
+     */
+    private void prepareCardReader() {
+        if (SumUpAPI.isLoggedIn()) {
+            try {
+                SumUpAPI.prepareForCheckout();
+            } catch (RuntimeException e) {
+                // No reader set up yet or reader not reachable: the checkout will handle it
+            }
         }
     }
 
