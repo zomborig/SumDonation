@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Wylogowano pomyślnie!</string>
+    <string name="login_button_text">Zaloguj</string>
+    <string name="settings_button_text">Ustawienia</string>
+    <string name="open_kiosk_mode_button_text">Otwórz tryb kiosku</string>
+    <string name="loggout_button_text">Wyloguj</string>
+    <string name="card_reader_settings">Ustawienia czytnika kart</string>
+    <string name="result_code">Kod wyniku:</string>
+    <string name="message">Komunikat:</string>
+    <string name="transaction_code">Kod transakcji:</string>
+    <string name="invalid_amount_input">Proszę wprowadzić prawidłowe kwoty</string>
+    <string name="settings_saved">Ustawienia zostały zapisane</string>
+    <string name="settings_save_failed">Nie udało się zapisać ustawień</string>
+    <string name="donation_amount_settings">Kwoty darowizn</string>
+    <string name="button_1_amount">Kwota przycisku 1:</string>
+    <string name="enter_amount">Wpisz kwotę</string>
+    <string name="button_2_amount">Kwota przycisku 2:</string>
+    <string name="button_3_amount">Kwota przycisku 3:</string>
+    <string name="button_save_settings">Zapisz ustawienia</string>
+    <string name="affiliate_id">Klucz Affiliate</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Klucz Affiliate wydaje się nieprawidłowy</string>
+    <string name="affiliate_id_not_set">Klucz Affiliate nie jest ustawiony</string>
+    <string name="affiliate_id_changed">Klucz Affiliate zaktualizowany, wymagane ponowne logowanie!</string>
+    <string name="kiosk_tap_to_login">Nie zalogowano do SumUp. Dotknij kwoty, aby się zalogować.</string>
+    <string name="kiosk_exit_hint">Aby wyjść, przytrzymaj dolną krawędź ekranu.</string>
+    <string name="payment_no_data">Płatność nie zwróciła żadnych danych.</string>
+    <string name="not_available">brak</string>
+    <string name="kiosk_mode_title">Tryb kiosku</string>
+    <string name="section_general">Ogólne</string>
+    <string name="app_language">Język główny (aplikacja i pierwszy wiersz ekranu podziękowania)</string>
+    <string name="language_system">Język telefonu</string>
+    <string name="thanks_languages">Dodatkowe języki na ekranach podziękowania i błędu</string>
+    <string name="preview_success">Podgląd: podziękowanie</string>
+    <string name="preview_failure">Podgląd: płatność nieudana</string>
+    <string name="debug_mode">Tryb debugowania (pokaż szczegóły płatności w kiosku)</string>
+    <string name="button_color">Kolor przycisków</string>
+    <string name="payment_success_title">Dziękujemy!</string>
+    <string name="payment_success_subtitle">Darowizna otrzymana: %1$s</string>
+    <string name="payment_failed_title">Płatność nieudana</string>
+    <string name="payment_failed_subtitle">Proszę spróbować ponownie.</string>
+    <string name="status_title">Status</string>
+    <string name="section_account">Konto SumUp</string>
+    <string name="section_card_reader">Czytnik kart</string>
+    <string name="auto_start_kiosk">Otwórz tryb kiosku po uruchomieniu aplikacji</string>
+    <string name="status_logged_in">✔ Zalogowano – sprzedawca: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Zalogowano – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Nazwa wyświetlana</string>
+    <string name="display_name_hint">np. Parafia św. Michała</string>
+    <string name="status_logged_out">✖ Nie zalogowano do SumUp</string>
+    <string name="save_affiliate_key_first">Przed zalogowaniem zapisz nowy klucz Affiliate.</string>
+
+</resources>

@@ -1,9 +1,12 @@
 package com.sumup.donationbox;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -20,7 +23,7 @@ import com.sumup.merchant.reader.api.SumUpLogin;
  * Login/logout, the card reader page and the switches act immediately;
  * the Save button stores the display name, the affiliate key, the amounts and the button colours.
  */
-public class SettingsActivity extends Activity {
+public class SettingsActivity extends BaseActivity {
 
     private static final int REQUEST_CODE_LOGIN = 1;
     private static final int REQUEST_CODE_CARD_READER_PAGE = 4;
@@ -32,9 +35,10 @@ public class SettingsActivity extends Activity {
     private EditText editDisplayName;
     private TextView textAccountStatus;
     private Button loginLogoutButton;
-    private Spinner spinnerColor1;
-    private Spinner spinnerColor2;
-    private Spinner spinnerColor3;
+    private Button[] colorButtons;
+    // Chosen button colours (not yet saved until the Save button is pressed)
+    private int[] colors = new int[3];
+    private static final String STATE_COLORS = "colors";
 
     // Constants for SharedPreferences
     public static final String PREFS_NAME = "DonationBoxPrefs";
@@ -43,6 +47,8 @@ public class SettingsActivity extends Activity {
     public static final String KEY_AMOUNT_3 = "amount_3";
     public static final String KEY_AUTO_START_KIOSK = "auto_start_kiosk";
     public static final String KEY_DEBUG_MODE = "debug_mode";
+    public static final String KEY_THANKS_LANGUAGES = "thanks_languages";
+    public static final String KEY_APP_LANGUAGE = "app_language";
     public static final String KEY_COLOR_1 = "color_1";
     public static final String KEY_COLOR_2 = "color_2";
     public static final String KEY_COLOR_3 = "color_3";
@@ -73,18 +79,11 @@ public class SettingsActivity extends Activity {
         Button cardReaderButton = findViewById(R.id.button_card_reader_page);
         Switch autoStartSwitch = findViewById(R.id.switch_auto_start_kiosk);
         Switch debugSwitch = findViewById(R.id.switch_debug_mode);
-        spinnerColor1 = findViewById(R.id.spinner_color_1);
-        spinnerColor2 = findViewById(R.id.spinner_color_2);
-        spinnerColor3 = findViewById(R.id.spinner_color_3);
-
-        // Colour pickers: same preset list for all three buttons
-        String[] colorNames = ButtonColors.names(this);
-        for (Spinner spinner : new Spinner[]{spinnerColor1, spinnerColor2, spinnerColor3}) {
-            ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
-                    android.R.layout.simple_spinner_item, colorNames);
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            spinner.setAdapter(adapter);
-        }
+        colorButtons = new Button[]{
+                findViewById(R.id.button_color_1),
+                findViewById(R.id.button_color_2),
+                findViewById(R.id.button_color_3)};
+        EditText[] amountFields = {editAmount1, editAmount2, editAmount3};
         Button saveButton = findViewById(R.id.button_save_settings);
 
         // Load current values from SharedPreferences (only on first creation,
@@ -93,11 +92,76 @@ public class SettingsActivity extends Activity {
             loadSavedValues();
         } else {
             currentAffiliateKey = getPrefs().getString(KEY_AFFILIATE_ID, "");
+            int[] saved = savedInstanceState.getIntArray(STATE_COLORS);
+            if (saved != null && saved.length == 3) {
+                colors = saved;
+            } else {
+                loadSavedColors();
+            }
+        }
+
+        // Colour swatches: tap to open the colour picker (saved with the Save button)
+        for (int i = 0; i < colorButtons.length; i++) {
+            final int index = i;
+            ButtonColors.apply(colorButtons[i], colors[i]);
+            colorButtons[i].setOnClickListener(v -> ColorPickerDialog.show(this, colors[index],
+                    amountFields[index].getText().toString().trim(),
+                    color -> {
+                        colors[index] = color;
+                        ButtonColors.apply(colorButtons[index], color);
+                    }));
         }
 
         autoStartSwitch.setChecked(getPrefs().getBoolean(KEY_AUTO_START_KIOSK, false));
         autoStartSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
                 getPrefs().edit().putBoolean(KEY_AUTO_START_KIOSK, isChecked).apply());
+
+        // Main language: the phone's language or one of the app's languages. Saved immediately,
+        // the screen is rebuilt in the new language (other screens follow when they come back).
+        String[] mainChoices = new String[Languages.NAMES.length + 1];
+        mainChoices[0] = getString(R.string.language_system);
+        System.arraycopy(Languages.NAMES, 0, mainChoices, 1, Languages.NAMES.length);
+        Spinner languageSpinner = findViewById(R.id.spinner_app_language);
+        ArrayAdapter<String> languageAdapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_spinner_item, mainChoices);
+        languageAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        languageSpinner.setAdapter(languageAdapter);
+        languageSpinner.setSelection(Languages.indexOf(Languages.chosenMain(this)) + 1, false);
+        languageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String code = position == 0 ? "" : Languages.CODES[position - 1];
+                if (!code.equals(Languages.chosenMain(SettingsActivity.this))) {
+                    getPrefs().edit().putString(KEY_APP_LANGUAGE, code).commit();
+                    recreate();
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
+
+        // Additional languages of the thank-you / failed screens: multi-choice dialog, saved immediately
+        Button thanksLanguagesButton = findViewById(R.id.button_thanks_languages);
+        thanksLanguagesButton.setText(Languages.additionalSummary(this));
+        thanksLanguagesButton.setOnClickListener(v -> {
+            boolean[] checked = Languages.additionalCheckedArray(this);
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.thanks_languages)
+                    .setMultiChoiceItems(Languages.NAMES, checked,
+                            (dialog, which, isChecked) -> checked[which] = isChecked)
+                    .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                        Languages.saveAdditional(this, checked);
+                        thanksLanguagesButton.setText(Languages.additionalSummary(this));
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
+
+        // Preview the kiosk feedback screens without a payment (uses the saved settings)
+        findViewById(R.id.button_preview_success).setOnClickListener(v -> openPreview(KioskActivity.PREVIEW_SUCCESS));
+        findViewById(R.id.button_preview_failure).setOnClickListener(v -> openPreview(KioskActivity.PREVIEW_FAILURE));
 
         // Debug mode: shows result code, message and transaction code on the kiosk screen
         debugSwitch.setChecked(getPrefs().getBoolean(KEY_DEBUG_MODE, false));
@@ -124,6 +188,25 @@ public class SettingsActivity extends Activity {
     protected void onResume() {
         super.onResume();
         updateAccountSection();
+    }
+
+    private void openPreview(String which) {
+        Intent intent = new Intent(this, KioskActivity.class);
+        intent.putExtra(KioskActivity.EXTRA_PREVIEW, which);
+        startActivity(intent);
+    }
+
+    private void loadSavedColors() {
+        SharedPreferences prefs = getPrefs();
+        colors[0] = ButtonColors.parse(prefs.getString(KEY_COLOR_1, ButtonColors.DEFAULT_1));
+        colors[1] = ButtonColors.parse(prefs.getString(KEY_COLOR_2, ButtonColors.DEFAULT_2));
+        colors[2] = ButtonColors.parse(prefs.getString(KEY_COLOR_3, ButtonColors.DEFAULT_3));
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putIntArray(STATE_COLORS, colors);
     }
 
     private SharedPreferences getPrefs() {
@@ -194,9 +277,7 @@ public class SettingsActivity extends Activity {
         editAffiliateKey.setText(currentAffiliateKey);
         editDisplayName.setText(prefs.getString(KEY_DISPLAY_NAME, ""));
 
-        spinnerColor1.setSelection(ButtonColors.indexOf(prefs.getString(KEY_COLOR_1, ButtonColors.DEFAULT_1)));
-        spinnerColor2.setSelection(ButtonColors.indexOf(prefs.getString(KEY_COLOR_2, ButtonColors.DEFAULT_2)));
-        spinnerColor3.setSelection(ButtonColors.indexOf(prefs.getString(KEY_COLOR_3, ButtonColors.DEFAULT_3)));
+        loadSavedColors();
     }
 
     private void saveSettings() {
@@ -226,9 +307,9 @@ public class SettingsActivity extends Activity {
         editor.putString(KEY_AMOUNT_3, amount3);
         editor.putString(KEY_AFFILIATE_ID, affiliateKey);
         editor.putString(KEY_DISPLAY_NAME, editDisplayName.getText().toString().trim());
-        editor.putString(KEY_COLOR_1, ButtonColors.KEYS[spinnerColor1.getSelectedItemPosition()]);
-        editor.putString(KEY_COLOR_2, ButtonColors.KEYS[spinnerColor2.getSelectedItemPosition()]);
-        editor.putString(KEY_COLOR_3, ButtonColors.KEYS[spinnerColor3.getSelectedItemPosition()]);
+        editor.putString(KEY_COLOR_1, ButtonColors.toStored(colors[0]));
+        editor.putString(KEY_COLOR_2, ButtonColors.toStored(colors[1]));
+        editor.putString(KEY_COLOR_3, ButtonColors.toStored(colors[2]));
 
         // Apply changes
         if (editor.commit()) {

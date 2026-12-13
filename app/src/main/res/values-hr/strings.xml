@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Uspješno ste odjavljeni!</string>
+    <string name="login_button_text">Prijava</string>
+    <string name="settings_button_text">Postavke</string>
+    <string name="open_kiosk_mode_button_text">Otvori način kioska</string>
+    <string name="loggout_button_text">Odjava</string>
+    <string name="card_reader_settings">Postavke čitača kartica</string>
+    <string name="result_code">Kod rezultata:</string>
+    <string name="message">Poruka:</string>
+    <string name="transaction_code">Kod transakcije:</string>
+    <string name="invalid_amount_input">Unesite valjane iznose</string>
+    <string name="settings_saved">Postavke su uspješno spremljene</string>
+    <string name="settings_save_failed">Spremanje postavki nije uspjelo</string>
+    <string name="donation_amount_settings">Postavke iznosa donacija</string>
+    <string name="button_1_amount">Iznos gumba 1:</string>
+    <string name="enter_amount">Unesite iznos</string>
+    <string name="button_2_amount">Iznos gumba 2:</string>
+    <string name="button_3_amount">Iznos gumba 3:</string>
+    <string name="button_save_settings">Spremi postavke</string>
+    <string name="affiliate_id">Affiliate Key</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Affiliate Key izgleda neispravno</string>
+    <string name="affiliate_id_not_set">Affiliate Key nije postavljen</string>
+    <string name="affiliate_id_changed">Affiliate Key je ažuriran, potrebna je ponovna prijava!</string>
+    <string name="kiosk_tap_to_login">Niste prijavljeni u SumUp. Dodirnite iznos za prijavu.</string>
+    <string name="kiosk_exit_hint">Dugo pritisnite donji rub zaslona za izlaz.</string>
+    <string name="payment_no_data">Plaćanje nije vratilo podatke.</string>
+    <string name="not_available">nije dostupno</string>
+    <string name="kiosk_mode_title">Način kioska</string>
+    <string name="section_general">Općenito</string>
+    <string name="app_language">Glavni jezik (aplikacija i prvi redak zahvale)</string>
+    <string name="language_system">Jezik telefona</string>
+    <string name="thanks_languages">Dodatni jezici na zaslonima zahvale i pogreške</string>
+    <string name="preview_success">Pregled: zahvala</string>
+    <string name="preview_failure">Pregled: plaćanje nije uspjelo</string>
+    <string name="debug_mode">Način otklanjanja pogrešaka (prikaži detalje plaćanja u kiosku)</string>
+    <string name="button_color">Boja gumba</string>
+    <string name="payment_success_title">Hvala vam!</string>
+    <string name="payment_success_subtitle">Primljena donacija: %1$s</string>
+    <string name="payment_failed_title">Plaćanje nije uspjelo</string>
+    <string name="payment_failed_subtitle">Pokušajte ponovno.</string>
+    <string name="status_title">Status</string>
+    <string name="section_account">SumUp račun</string>
+    <string name="section_card_reader">Čitač kartica</string>
+    <string name="auto_start_kiosk">Otvori način kioska pri pokretanju aplikacije</string>
+    <string name="status_logged_in">✔ Prijavljeni ste – trgovac: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Prijavljeni ste – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Prikazano ime</string>
+    <string name="display_name_hint">npr. Župa sv. Mihovila</string>
+    <string name="status_logged_out">✖ Niste prijavljeni u SumUp</string>
+    <string name="save_affiliate_key_first">Spremite novi Affiliate Key prije prijave.</string>
+
+</resources>

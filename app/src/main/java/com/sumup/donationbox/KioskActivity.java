@@ -22,7 +22,7 @@ import com.sumup.merchant.reader.models.Merchant;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-public class KioskActivity extends Activity {
+public class KioskActivity extends BaseActivity {
 
     private static final int REQUEST_CODE_PAYMENT_KIOSK = 101; // Unique request code
     private static final int REQUEST_CODE_LOGIN_KIOSK = 102;
@@ -59,10 +59,18 @@ public class KioskActivity extends Activity {
     private TextView mFeedbackIcon;
     private TextView mFeedbackTitle;
     private TextView mFeedbackSubtitle;
+    private TextView mFeedbackOtherLanguages;
 
     private static final long FEEDBACK_SUCCESS_MS = 4000L;
     private static final long FEEDBACK_FAILURE_MS = 6000L;
-    private final Runnable mHideFeedbackTask = () -> mFeedbackView.setVisibility(View.GONE);
+    private final Runnable mHideFeedbackTask = this::hideFeedback;
+
+    // Opened from the settings only to preview the feedback screen: no login, no payment,
+    // the kiosk closes again when the feedback closes.
+    static final String EXTRA_PREVIEW = "preview";
+    static final String PREVIEW_SUCCESS = "success";
+    static final String PREVIEW_FAILURE = "failure";
+    private String mPreview;
 
     // How often the card reader connection is refreshed while the kiosk is on screen
     private static final long PREPARE_READER_INTERVAL_MS = 5 * 60 * 1000L;
@@ -103,9 +111,10 @@ public class KioskActivity extends Activity {
         mFeedbackIcon = findViewById(R.id.kiosk_feedback_icon);
         mFeedbackTitle = findViewById(R.id.kiosk_feedback_title);
         mFeedbackSubtitle = findViewById(R.id.kiosk_feedback_subtitle);
+        mFeedbackOtherLanguages = findViewById(R.id.kiosk_feedback_other_languages);
         mFeedbackView.setOnClickListener(v -> {
             mHandler.removeCallbacks(mHideFeedbackTask);
-            mFeedbackView.setVisibility(View.GONE);
+            hideFeedback();
         });
 
         // Show the display name from the settings as a header, if set
@@ -145,6 +154,13 @@ public class KioskActivity extends Activity {
 
         // Attempt to set Kiosk Mode
         setKioskMode(true);
+
+        mPreview = getIntent().getStringExtra(EXTRA_PREVIEW);
+        if (mPreview != null && savedInstanceState == null) {
+            // Example amount for the preview: the middle button
+            mLastAmountText = AMOUNT_2.toPlainString() + " " + mPaymentCurrency.name();
+            showPaymentFeedback(PREVIEW_SUCCESS.equals(mPreview));
+        }
     }
 
     @Override
@@ -297,18 +313,31 @@ public class KioskActivity extends Activity {
         mFeedbackIcon.setBackground(circle);
         mFeedbackIcon.setText(success ? "\u2713" : "\u2715");
 
+        // Large first line in the main language (the app's language),
+        // the same text in the additional languages below it
+        int titleRes = success ? R.string.payment_success_title : R.string.payment_failed_title;
+        mFeedbackTitle.setText(titleRes);
+        String others = Languages.inAdditionalLanguages(this, titleRes);
+        mFeedbackOtherLanguages.setText(others);
+        mFeedbackOtherLanguages.setVisibility(others.isEmpty() ? View.GONE : View.VISIBLE);
+
         if (success) {
-            mFeedbackTitle.setText(R.string.payment_success_title);
             mFeedbackSubtitle.setText(mLastAmountText == null ? ""
                     : getString(R.string.payment_success_subtitle, mLastAmountText));
         } else {
-            mFeedbackTitle.setText(R.string.payment_failed_title);
             mFeedbackSubtitle.setText(R.string.payment_failed_subtitle);
         }
 
         mFeedbackView.setVisibility(View.VISIBLE);
         mHandler.removeCallbacks(mHideFeedbackTask);
         mHandler.postDelayed(mHideFeedbackTask, success ? FEEDBACK_SUCCESS_MS : FEEDBACK_FAILURE_MS);
+    }
+
+    private void hideFeedback() {
+        mFeedbackView.setVisibility(View.GONE);
+        if (mPreview != null) {
+            finish(); // preview from the settings: go back there
+        }
     }
 
     private void resetResultViews() {
@@ -399,6 +428,10 @@ public class KioskActivity extends Activity {
 
         // Pick up merchant currency (login may have happened meanwhile)
         updateCurrencyAndButtons();
+
+        if (mPreview != null) {
+            return; // preview only: no login prompt, no card reader
+        }
 
         // The SumUp session may have expired while the device was idle (e.g. a week between uses)
         if (!SumUpAPI.isLoggedIn() && !mLoginDeclined) {

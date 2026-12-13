@@ -11,7 +11,7 @@ import android.widget.TextView;
  * Main screen: login status, a large button to open the kiosk and a button for the settings.
  * Login, logout, card reader and amounts are all in {@link SettingsActivity}.
  */
-public class MainActivity extends Activity {
+public class MainActivity extends BaseActivity {
 
     private TextView mStatusText;
 

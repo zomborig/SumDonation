@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Byli jste úspěšně odhlášeni!</string>
+    <string name="login_button_text">Přihlásit se</string>
+    <string name="settings_button_text">Nastavení</string>
+    <string name="open_kiosk_mode_button_text">Otevřít režim kiosku</string>
+    <string name="loggout_button_text">Odhlásit se</string>
+    <string name="card_reader_settings">Nastavení čtečky karet</string>
+    <string name="result_code">Kód výsledku:</string>
+    <string name="message">Zpráva:</string>
+    <string name="transaction_code">Kód transakce:</string>
+    <string name="invalid_amount_input">Zadejte platné částky</string>
+    <string name="settings_saved">Nastavení bylo úspěšně uloženo</string>
+    <string name="settings_save_failed">Nastavení se nepodařilo uložit</string>
+    <string name="donation_amount_settings">Nastavení částek darů</string>
+    <string name="button_1_amount">Částka tlačítka 1:</string>
+    <string name="enter_amount">Zadejte částku</string>
+    <string name="button_2_amount">Částka tlačítka 2:</string>
+    <string name="button_3_amount">Částka tlačítka 3:</string>
+    <string name="button_save_settings">Uložit nastavení</string>
+    <string name="affiliate_id">Affiliate Key</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Affiliate Key se zdá být neplatný</string>
+    <string name="affiliate_id_not_set">Affiliate Key není nastaven</string>
+    <string name="affiliate_id_changed">Affiliate Key byl aktualizován, je nutné se znovu přihlásit!</string>
+    <string name="kiosk_tap_to_login">Nejste přihlášeni k SumUp. Klepnutím na částku se přihlásíte.</string>
+    <string name="kiosk_exit_hint">Dlouze stiskněte spodní okraj obrazovky pro ukončení.</string>
+    <string name="payment_no_data">Platba nevrátila žádná data.</string>
+    <string name="not_available">není k dispozici</string>
+    <string name="kiosk_mode_title">Režim kiosku</string>
+    <string name="section_general">Obecné</string>
+    <string name="app_language">Hlavní jazyk (aplikace a první řádek poděkování)</string>
+    <string name="language_system">Jazyk telefonu</string>
+    <string name="thanks_languages">Další jazyky na obrazovce poděkování a chyby</string>
+    <string name="preview_success">Náhled: poděkování</string>
+    <string name="preview_failure">Náhled: platba se nezdařila</string>
+    <string name="debug_mode">Režim ladění (zobrazit podrobnosti platby v kiosku)</string>
+    <string name="button_color">Barva tlačítek</string>
+    <string name="payment_success_title">Děkujeme!</string>
+    <string name="payment_success_subtitle">Přijatý dar: %1$s</string>
+    <string name="payment_failed_title">Platba se nezdařila</string>
+    <string name="payment_failed_subtitle">Zkuste to prosím znovu.</string>
+    <string name="status_title">Stav</string>
+    <string name="section_account">Účet SumUp</string>
+    <string name="section_card_reader">Čtečka karet</string>
+    <string name="auto_start_kiosk">Při spuštění aplikace otevřít režim kiosku</string>
+    <string name="status_logged_in">✔ Přihlášen – obchodník: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Přihlášen – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Zobrazované jméno</string>
+    <string name="display_name_hint">např. Farnost sv. Michala</string>
+    <string name="status_logged_out">✖ Nejste přihlášeni k SumUp</string>
+    <string name="save_affiliate_key_first">Před přihlášením uložte nový Affiliate Key.</string>
+
+</resources>

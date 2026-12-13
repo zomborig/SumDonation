@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">U bent succesvol uitgelogd!</string>
+    <string name="login_button_text">Inloggen</string>
+    <string name="settings_button_text">Instellingen</string>
+    <string name="open_kiosk_mode_button_text">Kioskmodus openen</string>
+    <string name="loggout_button_text">Uitloggen</string>
+    <string name="card_reader_settings">Instellingen kaartlezer</string>
+    <string name="result_code">Resultaatcode:</string>
+    <string name="message">Bericht:</string>
+    <string name="transaction_code">Transactiecode:</string>
+    <string name="invalid_amount_input">Voer geldige bedragen in</string>
+    <string name="settings_saved">Instellingen succesvol opgeslagen</string>
+    <string name="settings_save_failed">Instellingen opslaan mislukt</string>
+    <string name="donation_amount_settings">Donatiebedragen</string>
+    <string name="button_1_amount">Bedrag knop 1:</string>
+    <string name="enter_amount">Voer bedrag in</string>
+    <string name="button_2_amount">Bedrag knop 2:</string>
+    <string name="button_3_amount">Bedrag knop 3:</string>
+    <string name="button_save_settings">Instellingen opslaan</string>
+    <string name="affiliate_id">Affiliate-sleutel</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">De affiliate-sleutel lijkt ongeldig</string>
+    <string name="affiliate_id_not_set">Affiliate-sleutel is niet ingesteld</string>
+    <string name="affiliate_id_changed">Affiliate-sleutel bijgewerkt, opnieuw inloggen vereist!</string>
+    <string name="kiosk_tap_to_login">Niet ingelogd bij SumUp. Tik op een bedrag om in te loggen.</string>
+    <string name="kiosk_exit_hint">Houd de onderrand van het scherm lang ingedrukt om af te sluiten.</string>
+    <string name="payment_no_data">De betaling heeft geen gegevens teruggegeven.</string>
+    <string name="not_available">n.v.t.</string>
+    <string name="kiosk_mode_title">Kioskmodus</string>
+    <string name="section_general">Algemeen</string>
+    <string name="app_language">Hoofdtaal (app en eerste regel van het bedankscherm)</string>
+    <string name="language_system">Taal van de telefoon</string>
+    <string name="thanks_languages">Extra talen op de bedank- en foutschermen</string>
+    <string name="preview_success">Voorbeeld: bedankt</string>
+    <string name="preview_failure">Voorbeeld: betaling mislukt</string>
+    <string name="debug_mode">Debugmodus (betalingsgegevens tonen in de kiosk)</string>
+    <string name="button_color">Knopkleur</string>
+    <string name="payment_success_title">Bedankt!</string>
+    <string name="payment_success_subtitle">Donatie ontvangen: %1$s</string>
+    <string name="payment_failed_title">Betaling mislukt</string>
+    <string name="payment_failed_subtitle">Probeer het opnieuw.</string>
+    <string name="status_title">Status</string>
+    <string name="section_account">SumUp-account</string>
+    <string name="section_card_reader">Kaartlezer</string>
+    <string name="auto_start_kiosk">Kioskmodus openen bij het starten van de app</string>
+    <string name="status_logged_in">✔ Ingelogd – handelaar: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Ingelogd – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Weergavenaam</string>
+    <string name="display_name_hint">bijv. Parochie Sint-Michaël</string>
+    <string name="status_logged_out">✖ Niet ingelogd bij SumUp</string>
+    <string name="save_affiliate_key_first">Sla de nieuwe affiliate-sleutel op voordat u inlogt.</string>
+
+</resources>

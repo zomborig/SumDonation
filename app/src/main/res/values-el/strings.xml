@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Αποσυνδεθήκατε με επιτυχία!</string>
+    <string name="login_button_text">Σύνδεση</string>
+    <string name="settings_button_text">Ρυθμίσεις</string>
+    <string name="open_kiosk_mode_button_text">Άνοιγμα λειτουργίας kiosk</string>
+    <string name="loggout_button_text">Αποσύνδεση</string>
+    <string name="card_reader_settings">Ρυθμίσεις συσκευής ανάγνωσης καρτών</string>
+    <string name="result_code">Κωδικός αποτελέσματος:</string>
+    <string name="message">Μήνυμα:</string>
+    <string name="transaction_code">Κωδικός συναλλαγής:</string>
+    <string name="invalid_amount_input">Εισαγάγετε έγκυρα ποσά</string>
+    <string name="settings_saved">Οι ρυθμίσεις αποθηκεύτηκαν με επιτυχία</string>
+    <string name="settings_save_failed">Η αποθήκευση των ρυθμίσεων απέτυχε</string>
+    <string name="donation_amount_settings">Ρυθμίσεις ποσών δωρεάς</string>
+    <string name="button_1_amount">Ποσό κουμπιού 1:</string>
+    <string name="enter_amount">Εισαγάγετε ποσό</string>
+    <string name="button_2_amount">Ποσό κουμπιού 2:</string>
+    <string name="button_3_amount">Ποσό κουμπιού 3:</string>
+    <string name="button_save_settings">Αποθήκευση ρυθμίσεων</string>
+    <string name="affiliate_id">Affiliate Key</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Το Affiliate Key φαίνεται μη έγκυρο</string>
+    <string name="affiliate_id_not_set">Το Affiliate Key δεν έχει οριστεί</string>
+    <string name="affiliate_id_changed">Το Affiliate Key ενημερώθηκε, απαιτείται νέα σύνδεση!</string>
+    <string name="kiosk_tap_to_login">Δεν έχετε συνδεθεί στο SumUp. Πατήστε ένα ποσό για να συνδεθείτε.</string>
+    <string name="kiosk_exit_hint">Πατήστε παρατεταμένα το κάτω άκρο της οθόνης για έξοδο.</string>
+    <string name="payment_no_data">Η πληρωμή δεν επέστρεψε δεδομένα.</string>
+    <string name="not_available">μη διαθέσιμο</string>
+    <string name="kiosk_mode_title">Λειτουργία kiosk</string>
+    <string name="section_general">Γενικά</string>
+    <string name="app_language">Κύρια γλώσσα (εφαρμογή και πρώτη γραμμή της οθόνης ευχαριστίας)</string>
+    <string name="language_system">Γλώσσα τηλεφώνου</string>
+    <string name="thanks_languages">Πρόσθετες γλώσσες στις οθόνες ευχαριστίας και σφάλματος</string>
+    <string name="preview_success">Προεπισκόπηση: ευχαριστώ</string>
+    <string name="preview_failure">Προεπισκόπηση: αποτυχία πληρωμής</string>
+    <string name="debug_mode">Λειτουργία εντοπισμού σφαλμάτων (εμφάνιση στοιχείων πληρωμής στο kiosk)</string>
+    <string name="button_color">Χρώμα κουμπιών</string>
+    <string name="payment_success_title">Ευχαριστούμε!</string>
+    <string name="payment_success_subtitle">Δωρεά που ελήφθη: %1$s</string>
+    <string name="payment_failed_title">Η πληρωμή απέτυχε</string>
+    <string name="payment_failed_subtitle">Παρακαλούμε δοκιμάστε ξανά.</string>
+    <string name="status_title">Κατάσταση</string>
+    <string name="section_account">Λογαριασμός SumUp</string>
+    <string name="section_card_reader">Συσκευή ανάγνωσης καρτών</string>
+    <string name="auto_start_kiosk">Άνοιγμα λειτουργίας kiosk κατά την εκκίνηση της εφαρμογής</string>
+    <string name="status_logged_in">✔ Συνδεδεμένος – έμπορος: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Συνδεδεμένος – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Εμφανιζόμενο όνομα</string>
+    <string name="display_name_hint">π.χ. Ενορία Αγίου Μιχαήλ</string>
+    <string name="status_logged_out">✖ Δεν έχετε συνδεθεί στο SumUp</string>
+    <string name="save_affiliate_key_first">Αποθηκεύστε το νέο Affiliate Key πριν από τη σύνδεση.</string>
+
+</resources>

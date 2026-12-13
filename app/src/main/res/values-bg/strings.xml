@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Излязохте успешно!</string>
+    <string name="login_button_text">Вход</string>
+    <string name="settings_button_text">Настройки</string>
+    <string name="open_kiosk_mode_button_text">Отвори режим kiosk</string>
+    <string name="loggout_button_text">Изход</string>
+    <string name="card_reader_settings">Настройки на четеца за карти</string>
+    <string name="result_code">Код на резултата:</string>
+    <string name="message">Съобщение:</string>
+    <string name="transaction_code">Код на транзакцията:</string>
+    <string name="invalid_amount_input">Въведете валидни суми</string>
+    <string name="settings_saved">Настройките са запазени успешно</string>
+    <string name="settings_save_failed">Настройките не можаха да бъдат запазени</string>
+    <string name="donation_amount_settings">Настройки на сумите за дарение</string>
+    <string name="button_1_amount">Сума на бутон 1:</string>
+    <string name="enter_amount">Въведете сума</string>
+    <string name="button_2_amount">Сума на бутон 2:</string>
+    <string name="button_3_amount">Сума на бутон 3:</string>
+    <string name="button_save_settings">Запази настройките</string>
+    <string name="affiliate_id">Affiliate Key</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Affiliate Key изглежда невалиден</string>
+    <string name="affiliate_id_not_set">Affiliate Key не е зададен</string>
+    <string name="affiliate_id_changed">Affiliate Key е обновен, необходим е нов вход!</string>
+    <string name="kiosk_tap_to_login">Не сте влезли в SumUp. Докоснете сума, за да влезете.</string>
+    <string name="kiosk_exit_hint">Натиснете и задръжте долния ръб на екрана, за да излезете.</string>
+    <string name="payment_no_data">Плащането не върна данни.</string>
+    <string name="not_available">няма</string>
+    <string name="kiosk_mode_title">Режим kiosk</string>
+    <string name="section_general">Общи</string>
+    <string name="app_language">Основен език (приложението и първият ред на благодарността)</string>
+    <string name="language_system">Език на телефона</string>
+    <string name="thanks_languages">Допълнителни езици на екраните за благодарност и грешка</string>
+    <string name="preview_success">Преглед: благодарност</string>
+    <string name="preview_failure">Преглед: неуспешно плащане</string>
+    <string name="debug_mode">Режим за отстраняване на грешки (показване на данните за плащането в kiosk)</string>
+    <string name="button_color">Цвят на бутоните</string>
+    <string name="payment_success_title">Благодарим ви!</string>
+    <string name="payment_success_subtitle">Получено дарение: %1$s</string>
+    <string name="payment_failed_title">Плащането е неуспешно</string>
+    <string name="payment_failed_subtitle">Моля, опитайте отново.</string>
+    <string name="status_title">Състояние</string>
+    <string name="section_account">Профил в SumUp</string>
+    <string name="section_card_reader">Четец за карти</string>
+    <string name="auto_start_kiosk">Отваряне на режим kiosk при стартиране на приложението</string>
+    <string name="status_logged_in">✔ Влезли сте – търговец: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Влезли сте – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Показвано име</string>
+    <string name="display_name_hint">напр. Енория „Свети Михаил“</string>
+    <string name="status_logged_out">✖ Не сте влезли в SumUp</string>
+    <string name="save_affiliate_key_first">Запазете новия Affiliate Key преди вход.</string>
+
+</resources>

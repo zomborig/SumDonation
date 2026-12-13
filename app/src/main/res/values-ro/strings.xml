@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Ați fost deconectat cu succes!</string>
+    <string name="login_button_text">Autentificare</string>
+    <string name="settings_button_text">Setări</string>
+    <string name="open_kiosk_mode_button_text">Deschide modul chioșc</string>
+    <string name="loggout_button_text">Deconectare</string>
+    <string name="card_reader_settings">Setări cititor de carduri</string>
+    <string name="result_code">Cod rezultat:</string>
+    <string name="message">Mesaj:</string>
+    <string name="transaction_code">Cod tranzacție:</string>
+    <string name="invalid_amount_input">Introduceți sume valide</string>
+    <string name="settings_saved">Setările au fost salvate cu succes</string>
+    <string name="settings_save_failed">Setările nu au putut fi salvate</string>
+    <string name="donation_amount_settings">Setarea sumelor de donație</string>
+    <string name="button_1_amount">Suma butonului 1:</string>
+    <string name="enter_amount">Introduceți suma</string>
+    <string name="button_2_amount">Suma butonului 2:</string>
+    <string name="button_3_amount">Suma butonului 3:</string>
+    <string name="button_save_settings">Salvează setările</string>
+    <string name="affiliate_id">Affiliate Key</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Affiliate Key pare să fie invalid</string>
+    <string name="affiliate_id_not_set">Affiliate Key nu este setat</string>
+    <string name="affiliate_id_changed">Affiliate Key a fost actualizat, este necesară o nouă autentificare!</string>
+    <string name="kiosk_tap_to_login">Nu sunteți autentificat în SumUp. Atingeți o sumă pentru a vă autentifica.</string>
+    <string name="kiosk_exit_hint">Țineți apăsat pe marginea de jos a ecranului pentru a ieși.</string>
+    <string name="payment_no_data">Plata nu a returnat date.</string>
+    <string name="not_available">indisponibil</string>
+    <string name="kiosk_mode_title">Mod chioșc</string>
+    <string name="section_general">General</string>
+    <string name="app_language">Limba principală (aplicația și primul rând al mesajului de mulțumire)</string>
+    <string name="language_system">Limba telefonului</string>
+    <string name="thanks_languages">Limbi suplimentare pe ecranele de mulțumire și de eroare</string>
+    <string name="preview_success">Previzualizare: mulțumire</string>
+    <string name="preview_failure">Previzualizare: plată eșuată</string>
+    <string name="debug_mode">Mod depanare (afișează detaliile plății în chioșc)</string>
+    <string name="button_color">Culoarea butoanelor</string>
+    <string name="payment_success_title">Mulțumim!</string>
+    <string name="payment_success_subtitle">Donație primită: %1$s</string>
+    <string name="payment_failed_title">Plata a eșuat</string>
+    <string name="payment_failed_subtitle">Vă rugăm să încercați din nou.</string>
+    <string name="status_title">Stare</string>
+    <string name="section_account">Cont SumUp</string>
+    <string name="section_card_reader">Cititor de carduri</string>
+    <string name="auto_start_kiosk">Deschide modul chioșc la pornirea aplicației</string>
+    <string name="status_logged_in">✔ Autentificat – comerciant: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Autentificat – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Nume afișat</string>
+    <string name="display_name_hint">de ex. Parohia Sfântul Mihail</string>
+    <string name="status_logged_out">✖ Nu sunteți autentificat în SumUp</string>
+    <string name="save_affiliate_key_first">Salvați noul Affiliate Key înainte de autentificare.</string>
+
+</resources>

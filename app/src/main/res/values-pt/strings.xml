@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Sessão terminada com sucesso!</string>
+    <string name="login_button_text">Iniciar sessão</string>
+    <string name="settings_button_text">Definições</string>
+    <string name="open_kiosk_mode_button_text">Abrir modo quiosque</string>
+    <string name="loggout_button_text">Terminar sessão</string>
+    <string name="card_reader_settings">Definições do leitor de cartões</string>
+    <string name="result_code">Código de resultado:</string>
+    <string name="message">Mensagem:</string>
+    <string name="transaction_code">Código da transação:</string>
+    <string name="invalid_amount_input">Introduza valores válidos</string>
+    <string name="settings_saved">Definições guardadas com sucesso</string>
+    <string name="settings_save_failed">Não foi possível guardar as definições</string>
+    <string name="donation_amount_settings">Valores dos donativos</string>
+    <string name="button_1_amount">Valor do botão 1:</string>
+    <string name="enter_amount">Introduza o valor</string>
+    <string name="button_2_amount">Valor do botão 2:</string>
+    <string name="button_3_amount">Valor do botão 3:</string>
+    <string name="button_save_settings">Guardar definições</string>
+    <string name="affiliate_id">Chave de afiliado</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">A chave de afiliado parece ser inválida</string>
+    <string name="affiliate_id_not_set">A chave de afiliado não está definida</string>
+    <string name="affiliate_id_changed">Chave de afiliado atualizada, é necessário iniciar sessão novamente!</string>
+    <string name="kiosk_tap_to_login">Sessão SumUp não iniciada. Toque num valor para iniciar sessão.</string>
+    <string name="kiosk_exit_hint">Mantenha premido o limite inferior do ecrã para sair.</string>
+    <string name="payment_no_data">O pagamento não devolveu dados.</string>
+    <string name="not_available">N/D</string>
+    <string name="kiosk_mode_title">Modo quiosque</string>
+    <string name="section_general">Geral</string>
+    <string name="app_language">Idioma principal (aplicação e primeira linha do ecrã de agradecimento)</string>
+    <string name="language_system">Idioma do telemóvel</string>
+    <string name="thanks_languages">Idiomas adicionais nos ecrãs de agradecimento e de erro</string>
+    <string name="preview_success">Pré-visualização: agradecimento</string>
+    <string name="preview_failure">Pré-visualização: pagamento falhado</string>
+    <string name="debug_mode">Modo de depuração (mostrar detalhes do pagamento no quiosque)</string>
+    <string name="button_color">Cor dos botões</string>
+    <string name="payment_success_title">Obrigado!</string>
+    <string name="payment_success_subtitle">Donativo recebido: %1$s</string>
+    <string name="payment_failed_title">Pagamento falhado</string>
+    <string name="payment_failed_subtitle">Tente novamente.</string>
+    <string name="status_title">Estado</string>
+    <string name="section_account">Conta SumUp</string>
+    <string name="section_card_reader">Leitor de cartões</string>
+    <string name="auto_start_kiosk">Abrir o modo quiosque ao iniciar a aplicação</string>
+    <string name="status_logged_in">✔ Sessão iniciada – comerciante: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Sessão iniciada – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Nome de apresentação</string>
+    <string name="display_name_hint">p. ex. Paróquia de São Miguel</string>
+    <string name="status_logged_out">✖ Sessão SumUp não iniciada</string>
+    <string name="save_affiliate_key_first">Guarde a nova chave de afiliado antes de iniciar sessão.</string>
+
+</resources>
