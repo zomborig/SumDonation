@@ -11,14 +11,11 @@
     <string name="message">Μήνυμα:</string>
     <string name="transaction_code">Κωδικός συναλλαγής:</string>
     <string name="invalid_amount_input">Εισαγάγετε έγκυρα ποσά</string>
-    <string name="settings_saved">Οι ρυθμίσεις αποθηκεύτηκαν με επιτυχία</string>
-    <string name="settings_save_failed">Η αποθήκευση των ρυθμίσεων απέτυχε</string>
     <string name="donation_amount_settings">Ρυθμίσεις ποσών δωρεάς</string>
     <string name="button_1_amount">Ποσό κουμπιού 1:</string>
     <string name="enter_amount">Εισαγάγετε ποσό</string>
     <string name="button_2_amount">Ποσό κουμπιού 2:</string>
     <string name="button_3_amount">Ποσό κουμπιού 3:</string>
-    <string name="button_save_settings">Αποθήκευση ρυθμίσεων</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Το Affiliate Key φαίνεται μη έγκυρο</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Εμφανιζόμενο όνομα</string>
     <string name="display_name_hint">π.χ. Ενορία Αγίου Μιχαήλ</string>
     <string name="status_logged_out">✖ Δεν έχετε συνδεθεί στο SumUp</string>
-    <string name="save_affiliate_key_first">Αποθηκεύστε το νέο Affiliate Key πριν από τη σύνδεση.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Επιλέξτε ποσό</string>
+    <string name="show_choose_amount">Εμφάνιση του «Επιλέξτε ποσό» πάνω από τα κουμπιά</string>
+    <string name="show_header">Εμφάνιση κεφαλίδας (λογότυπο και όνομα) στο kiosk</string>
+    <string name="choose_logo">Επιλογή λογοτύπου</string>
+    <string name="remove_logo">Αφαίρεση λογοτύπου</string>
+    <string name="logo_failed">Δεν ήταν δυνατή η φόρτωση της εικόνας.</string>
+    <string name="other_amount_enabled">Εμφάνιση κουμπιού «Άλλο ποσό»</string>
+    <string name="other_amount">Άλλο ποσό</string>
+    <string name="other_amount_invalid">Εισαγάγετε ποσό μεγαλύτερο από το μηδέν.</string>
+    <string name="dim_when_idle">Μείωση φωτεινότητας οθόνης σε αδράνεια</string>
+    <string name="dim_off">Ανενεργό</string>
+    <string name="dim_minutes">Μετά από %1$d λεπτά</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Χαμηλή μπαταρία (%1$d%%) – συνδέστε τον φορτιστή.</string>
+    <string name="warning_offline">Δεν υπάρχει σύνδεση στο διαδίκτυο – οι πληρωμές με κάρτα δεν είναι δυνατές.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Ασφάλεια</string>
+    <string name="protection_mode">Προστασία των ρυθμίσεων</string>
+    <string name="protection_none">Χωρίς προστασία</string>
+    <string name="protection_pin">Κωδικός PIN</string>
+    <string name="protection_screen_lock">Κλείδωμα οθόνης τηλεφώνου</string>
+    <string name="set_pin">Ορισμός κωδικού PIN</string>
+    <string name="enter_pin">Εισαγάγετε τον κωδικό PIN</string>
+    <string name="repeat_pin">Επαναλάβετε τον κωδικό PIN</string>
+    <string name="pin_too_short">Ο κωδικός PIN πρέπει να έχει τουλάχιστον 4 ψηφία.</string>
+    <string name="pin_mismatch">Οι δύο κωδικοί PIN δεν ταιριάζουν.</string>
+    <string name="pin_saved">Ο κωδικός PIN αποθηκεύτηκε.</string>
+    <string name="pin_wrong">Λάθος κωδικός PIN.</string>
+    <string name="screen_lock_not_set">Σε αυτό το τηλέφωνο δεν έχει οριστεί κλείδωμα οθόνης.</string>
+    <string name="settings_protected">Οι ρυθμίσεις προστατεύονται</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Διατήρηση του αναγνώστη καρτών ενεργού</string>
+    <string name="reader_keepalive_every">Κάθε %1$d λεπτά</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Φωτεινότητα κατά τη μείωση</string>
+    <string name="screen_off_when_idle">Απενεργοποίηση οθόνης σε αδράνεια</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d λεπ.</string>
+    <string name="duration_hours">%1$d ώρ.</string>
+    <string name="duration_hours_minutes">%1$d ώρ. %2$d λεπ.</string>
+    <string name="button_text_size">Μέγεθος κειμένου των ποσών</string>
+    <string name="other_amount_short">Άλλο</string>
 </resources>

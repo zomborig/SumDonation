@@ -11,14 +11,11 @@
     <string name="message">Повідомлення:</string>
     <string name="transaction_code">Код транзакції:</string>
     <string name="invalid_amount_input">Введіть коректні суми</string>
-    <string name="settings_saved">Налаштування успішно збережено</string>
-    <string name="settings_save_failed">Не вдалося зберегти налаштування</string>
     <string name="donation_amount_settings">Налаштування сум пожертви</string>
     <string name="button_1_amount">Сума кнопки 1:</string>
     <string name="enter_amount">Введіть суму</string>
     <string name="button_2_amount">Сума кнопки 2:</string>
     <string name="button_3_amount">Сума кнопки 3:</string>
-    <string name="button_save_settings">Зберегти налаштування</string>
     <string name="affiliate_id">Партнерський ключ (Affiliate Key)</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Партнерський ключ виглядає недійсним</string>
@@ -50,5 +47,47 @@
     <string name="display_name">Відображуване ім\'я</string>
     <string name="display_name_hint">напр. парафія св. Михаїла</string>
     <string name="status_logged_out">✖ Вхід у SumUp не виконано</string>
-    <string name="save_affiliate_key_first">Збережіть новий партнерський ключ перед входом.</string>
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Оберіть суму</string>
+    <string name="show_choose_amount">Напис «Оберіть суму» над кнопками</string>
+    <string name="show_header">Заголовок (логотип і назва) на екрані кіоска</string>
+    <string name="choose_logo">Обрати логотип</string>
+    <string name="remove_logo">Видалити логотип</string>
+    <string name="logo_failed">Не вдалося завантажити зображення.</string>
+    <string name="other_amount_enabled">Показувати кнопку «Інша сума»</string>
+    <string name="other_amount">Інша сума</string>
+    <string name="other_amount_invalid">Введіть суму більше нуля.</string>
+    <string name="dim_when_idle">Затемнювати екран у режимі очікування</string>
+    <string name="dim_off">Вимк.</string>
+    <string name="dim_minutes">Через %1$d хв</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Низький заряд батареї (%1$d%%) – підключіть зарядний пристрій.</string>
+    <string name="warning_offline">Немає підключення до інтернету – оплата карткою неможлива.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Безпека</string>
+    <string name="protection_mode">Захист налаштувань</string>
+    <string name="protection_none">Без захисту</string>
+    <string name="protection_pin">PIN-код</string>
+    <string name="protection_screen_lock">Блокування екрана телефону</string>
+    <string name="set_pin">Встановити PIN-код</string>
+    <string name="enter_pin">Введіть PIN-код</string>
+    <string name="repeat_pin">Повторіть PIN-код</string>
+    <string name="pin_too_short">PIN-код має містити щонайменше 4 цифри.</string>
+    <string name="pin_mismatch">Два PIN-коди не збігаються.</string>
+    <string name="pin_saved">PIN-код збережено.</string>
+    <string name="pin_wrong">Неправильний PIN-код.</string>
+    <string name="screen_lock_not_set">На цьому телефоні не налаштовано блокування екрана.</string>
+    <string name="settings_protected">Налаштування захищено</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Підтримувати зчитувач карток активним</string>
+    <string name="reader_keepalive_every">Кожні %1$d хв</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Яскравість при затемненні</string>
+    <string name="screen_off_when_idle">Вимикати екран під час бездіяльності</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d хв</string>
+    <string name="duration_hours">%1$d год</string>
+    <string name="duration_hours_minutes">%1$d год %2$d хв</string>
+    <string name="button_text_size">Розмір тексту сум</string>
+    <string name="other_amount_short">Інша</string>
 </resources>

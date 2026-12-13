@@ -30,22 +30,17 @@ android {
 
     buildTypes {
         debug {
-            // All ProGuard rules required by the SumUp SDK are packaged with the library.
-            // Enabling minify and ProGuard for debug builds is unusual unless specifically needed
-            // for testing release configurations. Typically, this is only for `release` build type.
-            minifyEnabled true // Consider setting this to `false` for faster debug builds
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // No shrinking in debug builds: faster builds and readable stack traces
+            minifyEnabled false
         }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // Signed with the debug key for now (fine for installing on own devices,
+            // not for Google Play)
             signingConfig signingConfigs.debug
-            // You might want to add other release-specific configurations here,
-            // like signingConfigs.
         }
     }
-    // It's good practice to define namespace if your AGP version supports it (usually AGP 7.0+)
-    // namespace "com.church.donationbox" // Uncomment and set if applicable
 }
 
 dependencies {
@@ -63,9 +58,4 @@ dependencies {
 
     // Core Library Desugaring for Java 8+ APIs on older Android versions
     coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:1.1.5" // This version is standard for desugaring
-
-    // It's common to also have core-ktx for Kotlin extensions if you use Kotlin,
-    // and its version should align with appcompat/activity.
-    // If you are not using Kotlin, you don't need it.
-    // implementation 'androidx.core:core-ktx:1.9.0' // Example if you were using Kotlin (aligns with 1.6.1 appcompat/activity roughly)
 }

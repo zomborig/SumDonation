@@ -1,16 +1,28 @@
-package com.sumup.donationbox; // Use your actual package name
+package com.sumup.donationbox;
 
-import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.graphics.Bitmap;
 import android.graphics.drawable.GradientDrawable;
+import android.net.ConnectivityManager;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.os.BatteryManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.TypedValue;
 import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -22,23 +34,39 @@ import com.sumup.merchant.reader.models.Merchant;
 import java.math.BigDecimal;
 import java.util.UUID;
 
+/**
+ * Full-screen donation screen: optional header (logo + name), optional "Choose an amount" prompt,
+ * three amount buttons and an optional "Other amount" button. Shows a thank-you / failed screen
+ * after each payment, warns about low battery or missing internet, dims the screen when idle and
+ * keeps the card reader connected.
+ */
 public class KioskActivity extends BaseActivity {
 
-    private static final int REQUEST_CODE_PAYMENT_KIOSK = 101; // Unique request code
+    private static final int REQUEST_CODE_PAYMENT_KIOSK = 101;
     private static final int REQUEST_CODE_LOGIN_KIOSK = 102;
+
+    // Opened from the settings only to preview the feedback screen: no login, no payment,
+    // the kiosk closes again when the feedback closes.
+    static final String EXTRA_PREVIEW = "preview";
+    static final String PREVIEW_SUCCESS = "success";
+    static final String PREVIEW_FAILURE = "failure";
+
+    private static final long FEEDBACK_SUCCESS_MS = 4000L;
+    private static final long FEEDBACK_FAILURE_MS = 6000L;
+    private static final int LOW_BATTERY_PERCENT = 20;
 
     private TextView mResultCodeTextView;
     private TextView mResultMessageTextView;
     private TextView mTxCodeTextView;
+    private TextView mWarningView;
 
     private Button mChargeAmount1Button;
     private Button mChargeAmount2Button;
     private Button mChargeAmount3Button;
 
-    // Define your amounts here
-    private BigDecimal AMOUNT_1;
-    private BigDecimal AMOUNT_2;
-    private BigDecimal AMOUNT_3;
+    private BigDecimal mAmount1;
+    private BigDecimal mAmount2;
+    private BigDecimal mAmount3;
 
     // Fallback currency, replaced by the merchant's currency once logged in
     private SumUpPayment.Currency mPaymentCurrency = SumUpPayment.Currency.HUF;
@@ -49,8 +77,8 @@ public class KioskActivity extends BaseActivity {
     // Tapping an amount button asks for the login again.
     private boolean mLoginDeclined = false;
 
-    // Debug mode (settings): show result code, message and transaction code at the bottom
     private boolean mDebugMode = false;
+    private String mPreview;
 
     // Amount of the payment in progress, for the thank-you screen
     private String mLastAmountText = null;
@@ -61,33 +89,47 @@ public class KioskActivity extends BaseActivity {
     private TextView mFeedbackSubtitle;
     private TextView mFeedbackOtherLanguages;
 
-    private static final long FEEDBACK_SUCCESS_MS = 4000L;
-    private static final long FEEDBACK_FAILURE_MS = 6000L;
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mHideFeedbackTask = this::hideFeedback;
 
-    // Opened from the settings only to preview the feedback screen: no login, no payment,
-    // the kiosk closes again when the feedback closes.
-    static final String EXTRA_PREVIEW = "preview";
-    static final String PREVIEW_SUCCESS = "success";
-    static final String PREVIEW_FAILURE = "failure";
-    private String mPreview;
+    // Card reader keep-alive (0 = off) and screen dimming (0 = off), in minutes, from the settings
+    private long mReaderKeepAliveMs;
+    private long mDimAfterMs;
+    private float mDimmedBrightness;
+    private long mScreenOffAfterMs;
+    private boolean mDimmed = false;
+    private boolean mSwallowTouch = false;
 
-    // How often the card reader connection is refreshed while the kiosk is on screen
-    private static final long PREPARE_READER_INTERVAL_MS = 5 * 60 * 1000L;
-
-    private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final Runnable mPrepareReaderTask = new Runnable() {
         @Override
         public void run() {
             prepareCardReader();
-            mHandler.postDelayed(this, PREPARE_READER_INTERVAL_MS);
+            if (mReaderKeepAliveMs > 0) {
+                mHandler.postDelayed(this, mReaderKeepAliveMs);
+            }
+        }
+    };
+    private final Runnable mDimTask = this::dimScreen;
+    // Screen off when idle: stop keeping the screen on, the phone's own timeout switches it off
+    private final Runnable mScreenOffTask = () ->
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+
+    // Warnings
+    private boolean mBatteryLow = false;
+    private int mBatteryPercent = 100;
+    private boolean mOffline = false;
+    private ConnectivityManager.NetworkCallback mNetworkCallback;
+    private final BroadcastReceiver mBatteryReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            updateBattery(intent);
         }
     };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_kiosk); // Ensure you have activity_kiosk.xml in your layout folder
+        setContentView(R.layout.activity_kiosk);
 
         // Keep the screen on while the kiosk is shown
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -96,15 +138,25 @@ public class KioskActivity extends BaseActivity {
             mLoginInProgress = savedInstanceState.getBoolean("loginInProgress", false);
             mLoginDeclined = savedInstanceState.getBoolean("loginDeclined", false);
         }
-
-        // Initialize TextViews to display results
-        mResultCodeTextView = findViewById(R.id.kiosk_result_code);
-        mResultMessageTextView = findViewById(R.id.kiosk_result_message);
-        mTxCodeTextView = findViewById(R.id.kiosk_tx_code);
+        mPreview = getIntent().getStringExtra(EXTRA_PREVIEW);
 
         SharedPreferences prefs = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE);
         mDebugMode = prefs.getBoolean(SettingsActivity.KEY_DEBUG_MODE, false);
+        mReaderKeepAliveMs = prefs.getInt(SettingsActivity.KEY_READER_KEEPALIVE_MINUTES,
+                SettingsActivity.DEFAULT_READER_KEEPALIVE_MINUTES) * 60_000L;
+        mDimAfterMs = prefs.getInt(SettingsActivity.KEY_DIM_MINUTES,
+                SettingsActivity.DEFAULT_DIM_MINUTES) * 60_000L;
+        mDimmedBrightness = prefs.getInt(SettingsActivity.KEY_DIM_BRIGHTNESS,
+                SettingsActivity.DEFAULT_DIM_BRIGHTNESS) / 100f;
+        mScreenOffAfterMs = prefs.getInt(SettingsActivity.KEY_SCREEN_OFF_MINUTES, 0) * 60_000L;
+
+        // Debug texts at the bottom
+        mResultCodeTextView = findViewById(R.id.kiosk_result_code);
+        mResultMessageTextView = findViewById(R.id.kiosk_result_message);
+        mTxCodeTextView = findViewById(R.id.kiosk_tx_code);
         findViewById(R.id.kiosk_debug_texts).setVisibility(mDebugMode ? View.VISIBLE : View.GONE);
+
+        mWarningView = findViewById(R.id.kiosk_warning);
 
         // Payment feedback overlay: tap anywhere to close it early
         mFeedbackView = findViewById(R.id.kiosk_feedback);
@@ -117,50 +169,128 @@ public class KioskActivity extends BaseActivity {
             hideFeedback();
         });
 
-        // Show the display name from the settings as a header, if set
-        TextView titleTextView = findViewById(R.id.kiosk_title);
-        String displayName = AccountStatus.displayName(this);
-        if (!displayName.isEmpty()) {
-            titleTextView.setText(displayName);
-            titleTextView.setVisibility(View.VISIBLE);
-        }
+        setUpHeader(prefs);
+        setUpPrompt(prefs);
 
-        // Load amounts from SharedPreferences
-        loadAmountsFromPreferences();
+        loadAmountsFromPreferences(prefs);
 
-        // Setup buttons
         mChargeAmount1Button = findViewById(R.id.button_charge_amount_1);
         mChargeAmount2Button = findViewById(R.id.button_charge_amount_2);
         mChargeAmount3Button = findViewById(R.id.button_charge_amount_3);
-
-        // Button colours from the settings
         ButtonColors.apply(mChargeAmount1Button, prefs.getString(SettingsActivity.KEY_COLOR_1, ButtonColors.DEFAULT_1));
         ButtonColors.apply(mChargeAmount2Button, prefs.getString(SettingsActivity.KEY_COLOR_2, ButtonColors.DEFAULT_2));
         ButtonColors.apply(mChargeAmount3Button, prefs.getString(SettingsActivity.KEY_COLOR_3, ButtonColors.DEFAULT_3));
+        mChargeAmount1Button.setOnClickListener(v -> initiatePayment(mAmount1));
+        mChargeAmount2Button.setOnClickListener(v -> initiatePayment(mAmount2));
+        mChargeAmount3Button.setOnClickListener(v -> initiatePayment(mAmount3));
 
-        mChargeAmount1Button.setOnClickListener(v -> initiatePayment(AMOUNT_1));
-        mChargeAmount2Button.setOnClickListener(v -> initiatePayment(AMOUNT_2));
-        mChargeAmount3Button.setOnClickListener(v -> initiatePayment(AMOUNT_3));
+        // Optional "Other amount" button: light grey, opens the keypad
+        Button otherAmountButton = findViewById(R.id.button_other_amount);
+        if (prefs.getBoolean(SettingsActivity.KEY_OTHER_AMOUNT, false)) {
+            otherAmountButton.setVisibility(View.VISIBLE);
+            ButtonColors.apply(otherAmountButton, prefs.getString(SettingsActivity.KEY_COLOR_OTHER, ButtonColors.DEFAULT_OTHER));
+            otherAmountButton.setOnClickListener(v -> OtherAmountDialog.show(this,
+                    mPaymentCurrency.name(), this::initiatePayment));
+        }
+
+        arrangePaymentButtons();
 
         // Exit for devices with gesture navigation (no long-pressable Back key):
         // long press on the bottom edge of the screen (the status area).
-        View statusArea = findViewById(R.id.kiosk_status_area);
-        statusArea.setOnLongClickListener(v -> {
+        findViewById(R.id.kiosk_status_area).setOnLongClickListener(v -> {
             exitKiosk();
             return true;
         });
 
         updateCurrencyAndButtons();
-
-        // Attempt to set Kiosk Mode
         setKioskMode(true);
 
-        mPreview = getIntent().getStringExtra(EXTRA_PREVIEW);
         if (mPreview != null && savedInstanceState == null) {
             // Example amount for the preview: the middle button
-            mLastAmountText = AMOUNT_2.toPlainString() + " " + mPaymentCurrency.name();
+            mLastAmountText = AmountFormat.format(this, mAmount2, mPaymentCurrency.name());
             showPaymentFeedback(PREVIEW_SUCCESS.equals(mPreview));
         }
+    }
+
+    /**
+     * Portrait: the buttons are stacked as wide rows. Landscape: they stand side by side as
+     * equal columns (3 or 4), so the width is not wasted. The screen is rebuilt on rotation,
+     * so this runs again. The label shrinks automatically if it does not fit.
+     */
+    private void arrangePaymentButtons() {
+        LinearLayout buttons = findViewById(R.id.payment_buttons_layout);
+        boolean landscape = getResources().getConfiguration().orientation
+                == Configuration.ORIENTATION_LANDSCAPE;
+        buttons.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+
+        int gap = Math.round(8 * getResources().getDisplayMetrics().density);
+        int textSize = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE)
+                .getInt(SettingsActivity.KEY_BUTTON_TEXT_SIZE, SettingsActivity.DEFAULT_BUTTON_TEXT_SIZE);
+        for (int i = 0; i < buttons.getChildCount(); i++) {
+            View child = buttons.getChildAt(i);
+            LinearLayout.LayoutParams params = landscape
+                    ? new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+                    : new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+            if (landscape) {
+                params.setMargins(gap / 2, gap, gap / 2, gap);
+            } else {
+                params.setMargins(0, gap, 0, gap);
+            }
+            child.setLayoutParams(params);
+
+            if (child instanceof Button) {
+                // Size from the settings; shrinks automatically only if the text does not fit
+                int maxSp = textSize;
+                ((Button) child).setAutoSizeTextTypeUniformWithConfiguration(
+                        14, maxSp, 1, TypedValue.COMPLEX_UNIT_SP);
+                ((Button) child).setMaxLines(1);
+            }
+        }
+    }
+
+    /** Logo and display name at the top; hidden if switched off or if there is neither. */
+    private void setUpHeader(SharedPreferences prefs) {
+        View header = findViewById(R.id.kiosk_header);
+        if (!prefs.getBoolean(SettingsActivity.KEY_SHOW_HEADER, true)) {
+            header.setVisibility(View.GONE);
+            return;
+        }
+
+        boolean any = false;
+        ImageView logoView = findViewById(R.id.kiosk_logo);
+        Bitmap logo = Logo.load(this);
+        if (logo != null) {
+            logoView.setImageBitmap(logo);
+            logoView.setVisibility(View.VISIBLE);
+            any = true;
+        }
+
+        TextView titleView = findViewById(R.id.kiosk_title);
+        String displayName = AccountStatus.displayName(this);
+        if (!displayName.isEmpty()) {
+            titleView.setText(displayName);
+            titleView.setVisibility(View.VISIBLE);
+            any = true;
+        }
+        if (logo == null) {
+            titleView.setPaddingRelative(0, 0, 0, 0);
+            ((android.view.ViewGroup.MarginLayoutParams) titleView.getLayoutParams()).setMarginStart(0);
+        }
+        header.setVisibility(any ? View.VISIBLE : View.GONE);
+    }
+
+    /** "Choose an amount" in the main language, and smaller in the additional languages. */
+    private void setUpPrompt(SharedPreferences prefs) {
+        View prompt = findViewById(R.id.kiosk_prompt);
+        if (!prefs.getBoolean(SettingsActivity.KEY_SHOW_PROMPT, true)) {
+            prompt.setVisibility(View.GONE);
+            return;
+        }
+        prompt.setVisibility(View.VISIBLE);
+        TextView other = findViewById(R.id.kiosk_prompt_other);
+        String others = Languages.inAdditionalLanguages(this, R.string.kiosk_choose_amount);
+        other.setText(others);
+        other.setVisibility(others.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     @Override
@@ -170,18 +300,10 @@ public class KioskActivity extends BaseActivity {
         outState.putBoolean("loginDeclined", mLoginDeclined);
     }
 
-    private void loadAmountsFromPreferences() {
-        SharedPreferences prefs = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE);
-
-        // Load values with defaults if not present
-        String amount1Str = prefs.getString(SettingsActivity.KEY_AMOUNT_1, SettingsActivity.DEFAULT_AMOUNT_1);
-        String amount2Str = prefs.getString(SettingsActivity.KEY_AMOUNT_2, SettingsActivity.DEFAULT_AMOUNT_2);
-        String amount3Str = prefs.getString(SettingsActivity.KEY_AMOUNT_3, SettingsActivity.DEFAULT_AMOUNT_3);
-
-        // Convert to BigDecimal
-        AMOUNT_1 = new BigDecimal(amount1Str);
-        AMOUNT_2 = new BigDecimal(amount2Str);
-        AMOUNT_3 = new BigDecimal(amount3Str);
+    private void loadAmountsFromPreferences(SharedPreferences prefs) {
+        mAmount1 = new BigDecimal(prefs.getString(SettingsActivity.KEY_AMOUNT_1, SettingsActivity.DEFAULT_AMOUNT_1));
+        mAmount2 = new BigDecimal(prefs.getString(SettingsActivity.KEY_AMOUNT_2, SettingsActivity.DEFAULT_AMOUNT_2));
+        mAmount3 = new BigDecimal(prefs.getString(SettingsActivity.KEY_AMOUNT_3, SettingsActivity.DEFAULT_AMOUNT_3));
     }
 
     /**
@@ -196,9 +318,10 @@ public class KioskActivity extends BaseActivity {
             }
         }
 
-        mChargeAmount1Button.setText(AMOUNT_1.toPlainString() + " " + mPaymentCurrency.name());
-        mChargeAmount2Button.setText(AMOUNT_2.toPlainString() + " " + mPaymentCurrency.name());
-        mChargeAmount3Button.setText(AMOUNT_3.toPlainString() + " " + mPaymentCurrency.name());
+        String currency = mPaymentCurrency.name();
+        mChargeAmount1Button.setText(AmountFormat.format(this, mAmount1, currency));
+        mChargeAmount2Button.setText(AmountFormat.format(this, mAmount2, currency));
+        mChargeAmount3Button.setText(AmountFormat.format(this, mAmount3, currency));
     }
 
     /**
@@ -214,7 +337,6 @@ public class KioskActivity extends BaseActivity {
 
         if (affiliateKey.isEmpty()) {
             showMessage(getString(R.string.affiliate_id_not_set));
-            Toast.makeText(this, getString(R.string.affiliate_id_not_set), Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -231,16 +353,16 @@ public class KioskActivity extends BaseActivity {
             return;
         }
 
-        mLastAmountText = amount.toPlainString() + " " + mPaymentCurrency.name();
         updateCurrencyAndButtons();
+        mLastAmountText = AmountFormat.format(this, amount, mPaymentCurrency.name());
 
         SumUpPayment payment = SumUpPayment.builder()
                 .total(amount)
                 .currency(mPaymentCurrency)
-                .title("Perselypénz (SumUp)") // Optional: Add a title
+                .title("Perselypénz (SumUp)")
                 .foreignTransactionId(UUID.randomUUID().toString()) // Must be unique
                 .configureRetryPolicy(2000, 60000, true)
-                .skipSuccessScreen() // Optional: Skip the success screen in the SumUp app
+                .skipSuccessScreen() // our own thank-you screen is shown instead
                 .build();
 
         SumUpAPI.checkout(KioskActivity.this, payment, REQUEST_CODE_PAYMENT_KIOSK);
@@ -303,18 +425,16 @@ public class KioskActivity extends BaseActivity {
     }
 
     /**
-     * Full-screen feedback for the donor: green tick and thank you, or red cross on failure.
-     * Closes by itself after a few seconds or on tap.
+     * Full-screen feedback for the donor: green tick and thank you, or red cross on failure,
+     * in the main language with the additional languages below. Closes by itself or on tap.
      */
     private void showPaymentFeedback(boolean success) {
         GradientDrawable circle = new GradientDrawable();
         circle.setShape(GradientDrawable.OVAL);
         circle.setColor(success ? 0xFF43A047 : 0xFFE53935);
         mFeedbackIcon.setBackground(circle);
-        mFeedbackIcon.setText(success ? "\u2713" : "\u2715");
+        mFeedbackIcon.setText(success ? "✓" : "✕");
 
-        // Large first line in the main language (the app's language),
-        // the same text in the additional languages below it
         int titleRes = success ? R.string.payment_success_title : R.string.payment_failed_title;
         mFeedbackTitle.setText(titleRes);
         String others = Languages.inAdditionalLanguages(this, titleRes);
@@ -346,6 +466,145 @@ public class KioskActivity extends BaseActivity {
         mTxCodeTextView.setText(getText(R.string.transaction_code));
     }
 
+    // ---------------------------------------------------------------------------------------
+    // Warnings: low battery (not charging) and no internet
+
+    private void updateBattery(Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        int level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1);
+        int scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, 100);
+        int plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0);
+        if (level < 0 || scale <= 0) {
+            return;
+        }
+        mBatteryPercent = Math.round(level * 100f / scale);
+        mBatteryLow = mBatteryPercent <= LOW_BATTERY_PERCENT && plugged == 0;
+        updateWarning();
+    }
+
+    private void startNetworkMonitoring() {
+        ConnectivityManager connectivity = getSystemService(ConnectivityManager.class);
+        if (connectivity == null) {
+            return;
+        }
+        mOffline = !hasInternet(connectivity, connectivity.getActiveNetwork());
+        updateWarning();
+
+        mNetworkCallback = new ConnectivityManager.NetworkCallback() {
+            @Override
+            public void onAvailable(Network network) {
+                runOnUiThread(() -> {
+                    mOffline = false;
+                    updateWarning();
+                });
+            }
+
+            @Override
+            public void onLost(Network network) {
+                runOnUiThread(() -> {
+                    mOffline = !hasInternet(connectivity, connectivity.getActiveNetwork());
+                    updateWarning();
+                });
+            }
+        };
+        connectivity.registerDefaultNetworkCallback(mNetworkCallback);
+    }
+
+    private static boolean hasInternet(ConnectivityManager connectivity, Network network) {
+        if (network == null) {
+            return false;
+        }
+        NetworkCapabilities caps = connectivity.getNetworkCapabilities(network);
+        return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
+    }
+
+    private void stopNetworkMonitoring() {
+        if (mNetworkCallback != null) {
+            ConnectivityManager connectivity = getSystemService(ConnectivityManager.class);
+            if (connectivity != null) {
+                try {
+                    connectivity.unregisterNetworkCallback(mNetworkCallback);
+                } catch (IllegalArgumentException ignored) {
+                    // already unregistered
+                }
+            }
+            mNetworkCallback = null;
+        }
+    }
+
+    private void updateWarning() {
+        StringBuilder sb = new StringBuilder();
+        if (mOffline) {
+            sb.append(getString(R.string.warning_offline));
+        }
+        if (mBatteryLow) {
+            if (sb.length() > 0) {
+                sb.append('\n');
+            }
+            sb.append(getString(R.string.warning_battery_low, mBatteryPercent));
+        }
+        mWarningView.setText(sb);
+        mWarningView.setVisibility(sb.length() > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Dimming when idle: the screen stays on but gets faint; the first touch only wakes it up
+
+    private void restartDimTimer() {
+        mHandler.removeCallbacks(mDimTask);
+        if (mDimAfterMs > 0 && mPreview == null) {
+            mHandler.postDelayed(mDimTask, mDimAfterMs);
+        }
+        // Activity again: keep the screen on and restart the screen-off countdown
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        mHandler.removeCallbacks(mScreenOffTask);
+        if (mScreenOffAfterMs > 0 && mPreview == null) {
+            mHandler.postDelayed(mScreenOffTask, mScreenOffAfterMs);
+        }
+    }
+
+    private void dimScreen() {
+        mDimmed = true;
+        setBrightness(mDimmedBrightness);
+    }
+
+    private void undimScreen() {
+        mDimmed = false;
+        setBrightness(WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE);
+        // Someone is at the phone: make sure the card reader is connected
+        mHandler.post(this::prepareCardReader);
+    }
+
+    private void setBrightness(float brightness) {
+        WindowManager.LayoutParams params = getWindow().getAttributes();
+        params.screenBrightness = brightness;
+        getWindow().setAttributes(params);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN && mDimmed) {
+            // The first touch only brightens the screen, so it cannot start a payment by accident
+            undimScreen();
+            mSwallowTouch = true;
+        }
+        if (mSwallowTouch) {
+            if (event.getActionMasked() == MotionEvent.ACTION_UP
+                    || event.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                mSwallowTouch = false;
+                restartDimTimer();
+            }
+            return true;
+        }
+        restartDimTimer();
+        return super.dispatchTouchEvent(event);
+    }
+
+    // ---------------------------------------------------------------------------------------
+    // Kiosk mode and exit
+
     /**
      * Basic Kiosk Mode implementation.
      * For a true kiosk mode, you might need device owner permissions and more robust handling.
@@ -355,12 +614,9 @@ public class KioskActivity extends BaseActivity {
         if (enabled) {
             decorView.setSystemUiVisibility(
                     View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                            // Set the content to appear under the system bars so that the
-                            // content doesn't resize when the system bars hide and show.
                             | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
                             | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                            // Hide the nav bar and status bar
                             | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                             | View.SYSTEM_UI_FLAG_FULLSCREEN);
         } else {
@@ -407,9 +663,11 @@ public class KioskActivity extends BaseActivity {
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         // Back gesture (gesture navigation) - ignored in kiosk mode.
-        // Use a long press on the status area at the bottom to exit.
         Toast.makeText(this, getString(R.string.kiosk_exit_hint), Toast.LENGTH_SHORT).show();
     }
+
+    // ---------------------------------------------------------------------------------------
+    // Lifecycle
 
     @Override
     protected void onStart() {
@@ -423,11 +681,17 @@ public class KioskActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Re-apply kiosk mode in case it was lost
         setKioskMode(true);
-
-        // Pick up merchant currency (login may have happened meanwhile)
         updateCurrencyAndButtons();
+
+        // Warnings: battery (sticky broadcast gives the current state at once) and network
+        updateBattery(registerReceiver(mBatteryReceiver, new IntentFilter(Intent.ACTION_BATTERY_CHANGED)));
+        startNetworkMonitoring();
+
+        if (mDimmed) {
+            undimScreen();
+        }
+        restartDimTimer();
 
         if (mPreview != null) {
             return; // preview only: no login prompt, no card reader
@@ -438,7 +702,7 @@ public class KioskActivity extends BaseActivity {
             requestLogin();
         }
 
-        // Wake up / connect the card reader now and then periodically while the kiosk is shown
+        // Connect the card reader now, and again periodically if the keep-alive is switched on
         mHandler.removeCallbacks(mPrepareReaderTask);
         mHandler.post(mPrepareReaderTask);
     }
@@ -447,6 +711,14 @@ public class KioskActivity extends BaseActivity {
     protected void onPause() {
         super.onPause();
         mHandler.removeCallbacks(mPrepareReaderTask);
+        mHandler.removeCallbacks(mDimTask);
+        mHandler.removeCallbacks(mScreenOffTask);
+        try {
+            unregisterReceiver(mBatteryReceiver);
+        } catch (IllegalArgumentException ignored) {
+            // not registered
+        }
+        stopNetworkMonitoring();
     }
 
     /**
@@ -454,7 +726,7 @@ public class KioskActivity extends BaseActivity {
      * Only possible when logged in and a card reader has been set up before.
      */
     private void prepareCardReader() {
-        if (SumUpAPI.isLoggedIn()) {
+        if (mPreview == null && SumUpAPI.isLoggedIn()) {
             try {
                 SumUpAPI.prepareForCheckout();
             } catch (RuntimeException e) {

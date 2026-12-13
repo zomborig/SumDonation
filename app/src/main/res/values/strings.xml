@@ -11,14 +11,11 @@
     <string name="message">Message:</string>
     <string name="transaction_code">Transaction Code:</string>
     <string name="invalid_amount_input">Please enter valid amounts</string>
-    <string name="settings_saved">Settings saved successfully</string>
-    <string name="settings_save_failed">Failed to save settings</string>
     <string name="donation_amount_settings">Donation Amount Settings</string>
     <string name="button_1_amount">Button 1 Amount:</string>
     <string name="enter_amount">Enter amount</string>
     <string name="button_2_amount">Button 2 Amount:</string>
     <string name="button_3_amount">Button 3 Amount:</string>
-    <string name="button_save_settings">Save Settings</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate key seems to be invalid</string>
@@ -50,6 +47,50 @@
     <string name="display_name">Display name</string>
     <string name="display_name_hint">e.g. St. Michael\'s Parish</string>
     <string name="status_logged_out">✖ Not logged in to SumUp</string>
-    <string name="save_affiliate_key_first">Save the new affiliate key before logging in.</string>
-
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Choose an amount</string>
+    <string name="show_choose_amount">Show \"Choose an amount\" above the buttons</string>
+    <string name="show_header">Show header (logo and name) on the kiosk</string>
+    <string name="choose_logo">Choose logo</string>
+    <string name="remove_logo">Remove logo</string>
+    <string name="logo_failed">The image could not be loaded.</string>
+    <string name="other_amount_enabled">Show \"Other amount\" button</string>
+    <string name="other_amount">Other amount</string>
+    <string name="other_amount_invalid">Please enter an amount greater than zero.</string>
+    <string name="dim_when_idle">Dim the screen when idle</string>
+    <string name="dim_off">Off</string>
+    <string name="dim_minutes">After %1$d minutes</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Battery low (%1$d%%) – please connect the charger.</string>
+    <string name="warning_offline">No internet connection – card payments are not possible.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Security</string>
+    <string name="protection_mode">Protect the settings</string>
+    <string name="protection_none">No protection</string>
+    <string name="protection_pin">PIN code</string>
+    <string name="protection_screen_lock">Phone screen lock</string>
+    <string name="set_pin">Set PIN code</string>
+    <string name="enter_pin">Enter the PIN code</string>
+    <string name="repeat_pin">Repeat the PIN code</string>
+    <string name="pin_too_short">The PIN code must have at least 4 digits.</string>
+    <string name="pin_mismatch">The two PIN codes do not match.</string>
+    <string name="pin_saved">PIN code saved.</string>
+    <string name="pin_wrong">Wrong PIN code.</string>
+    <string name="screen_lock_not_set">No screen lock is set on this phone.</string>
+    <string name="settings_protected">The settings are protected</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Keep the card reader awake</string>
+    <string name="reader_keepalive_every">Every %1$d minutes</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Brightness when dimmed</string>
+    <string name="screen_off_when_idle">Switch the screen off when idle</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Text size of the amounts</string>
+    <!-- Formatting only, the same in every language -->
+    <string name="label_value" translatable="false">%1$s: %2$s</string>
+    <string name="percent_value" translatable="false">%1$d %%</string>
+    <string name="other_amount_short">Other</string>
 </resources>

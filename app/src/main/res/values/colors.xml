@@ -9,4 +9,6 @@
     <color name="text_secondary">#757575</color>
     <color name="primary">#263238</color>
     <color name="primary_pressed">#455A64</color>
+    <!-- Launcher icon background -->
+    <color name="ic_launcher_background">#95C9FF</color>
 </resources>

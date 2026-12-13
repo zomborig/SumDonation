@@ -97,6 +97,20 @@
             android:layout_height="wrap_content"
             android:text="@string/card_reader_settings" />
 
+        <!-- Card reader keep-alive: 0 = off, 1-60 minutes -->
+        <TextView
+            android:id="@+id/label_reader_keepalive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/seek_reader_keepalive"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="60" />
+
         <!-- ===== Donation amounts ===== -->
         <TextView
             style="@style/SettingsSectionTitle"
@@ -198,17 +212,159 @@
                 android:stateListAnimator="@null" />
         </LinearLayout>
 
+        <!-- Text size of the amounts on the kiosk buttons: 20-100 sp -->
+        <TextView
+            android:id="@+id/label_button_text_size"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/seek_button_text_size"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="80" />
+
         <!-- ===== Kiosk mode ===== -->
         <TextView
             style="@style/SettingsSectionTitle"
             android:text="@string/kiosk_mode_title" />
 
-        <Switch
+        <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_auto_start_kiosk"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/auto_start_kiosk"
             android:textSize="16sp" />
+
+        <!-- Header: logo and display name -->
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_show_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/show_header"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/image_logo_preview"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_card"
+                android:contentDescription="@null"
+                android:padding="4dp"
+                android:scaleType="fitCenter" />
+
+            <Button
+                android:id="@+id/button_choose_logo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/choose_logo"
+                android:textAllCaps="false" />
+
+            <Button
+                android:id="@+id/button_remove_logo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/remove_logo"
+                android:textAllCaps="false" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_show_prompt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/show_choose_amount"
+            android:textSize="16sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/switch_other_amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/other_amount_enabled"
+            android:textSize="16sp" />
+
+        <!-- Colour of the "Other amount" button; visible only while it is switched on -->
+        <LinearLayout
+            android:id="@+id/row_other_amount_color"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingStart="16dp"
+                android:text="@string/other_amount"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/button_color_other"
+                android:layout_width="64dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="@string/button_color"
+                android:stateListAnimator="@null" />
+        </LinearLayout>
+
+        <!-- Dimming when idle: 0 = off, 1-60 minutes -->
+        <TextView
+            android:id="@+id/label_dim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/seek_dim"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="60" />
+
+        <!-- Brightness while dimmed: 1-50 % -->
+        <TextView
+            android:id="@+id/label_dim_brightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/seek_dim_brightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="49" />
+
+        <!-- Screen off when idle: 0 = never (kept on), then 15-minute steps up to 12 hours -->
+        <TextView
+            android:id="@+id/label_screen_off"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/seek_screen_off"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="48" />
 
         <!-- Preview of the feedback screens on the kiosk, without a payment -->
         <LinearLayout
@@ -236,7 +392,7 @@
                 android:textAllCaps="false" />
         </LinearLayout>
 
-        <Switch
+        <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switch_debug_mode"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -244,14 +400,30 @@
             android:text="@string/debug_mode"
             android:textSize="16sp" />
 
-        <!-- Saves the display name, the affiliate key, the amounts and the colours -->
-        <Button
-            android:id="@+id/button_save_settings"
+        <!-- ===== Security ===== -->
+        <TextView
+            style="@style/SettingsSectionTitle"
+            android:text="@string/section_security" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:padding="12dp"
-            android:text="@string/button_save_settings" />
+            android:text="@string/protection_mode"
+            android:textSize="16sp" />
+
+        <Spinner
+            android:id="@+id/spinner_protection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/button_set_pin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/set_pin"
+            android:textAllCaps="false" />
+
 
     </LinearLayout>
 </ScrollView>

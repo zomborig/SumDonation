@@ -11,14 +11,11 @@
     <string name="message">Mesaj:</string>
     <string name="transaction_code">İşlem kodu:</string>
     <string name="invalid_amount_input">Lütfen geçerli tutarlar girin</string>
-    <string name="settings_saved">Ayarlar başarıyla kaydedildi</string>
-    <string name="settings_save_failed">Ayarlar kaydedilemedi</string>
     <string name="donation_amount_settings">Bağış tutarı ayarları</string>
     <string name="button_1_amount">1. düğme tutarı:</string>
     <string name="enter_amount">Tutar girin</string>
     <string name="button_2_amount">2. düğme tutarı:</string>
     <string name="button_3_amount">3. düğme tutarı:</string>
-    <string name="button_save_settings">Ayarları kaydet</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key geçersiz görünüyor</string>
@@ -50,5 +47,47 @@
     <string name="display_name">Görünen ad</string>
     <string name="display_name_hint">örn. Aziz Mikail Kilisesi</string>
     <string name="status_logged_out">✖ SumUp\'a giriş yapılmadı</string>
-    <string name="save_affiliate_key_first">Giriş yapmadan önce yeni Affiliate Key\'i kaydedin.</string>
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Bir tutar seçin</string>
+    <string name="show_choose_amount">Düğmelerin üzerinde “Bir tutar seçin” yazısını göster</string>
+    <string name="show_header">Kiosk ekranında başlığı (logo ve ad) göster</string>
+    <string name="choose_logo">Logo seç</string>
+    <string name="remove_logo">Logoyu kaldır</string>
+    <string name="logo_failed">Görsel yüklenemedi.</string>
+    <string name="other_amount_enabled">“Diğer tutar” düğmesini göster</string>
+    <string name="other_amount">Diğer tutar</string>
+    <string name="other_amount_invalid">Lütfen sıfırdan büyük bir tutar girin.</string>
+    <string name="dim_when_idle">Boştayken ekranı karart</string>
+    <string name="dim_off">Kapalı</string>
+    <string name="dim_minutes">%1$d dakika sonra</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Pil seviyesi düşük (%%%1$d) – lütfen şarj cihazını takın.</string>
+    <string name="warning_offline">İnternet bağlantısı yok – kartla ödeme yapılamıyor.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Güvenlik</string>
+    <string name="protection_mode">Ayarları koru</string>
+    <string name="protection_none">Koruma yok</string>
+    <string name="protection_pin">PIN kodu</string>
+    <string name="protection_screen_lock">Telefon ekran kilidi</string>
+    <string name="set_pin">PIN kodu belirle</string>
+    <string name="enter_pin">PIN kodunu girin</string>
+    <string name="repeat_pin">PIN kodunu tekrar girin</string>
+    <string name="pin_too_short">PIN kodu en az 4 haneli olmalıdır.</string>
+    <string name="pin_mismatch">İki PIN kodu eşleşmiyor.</string>
+    <string name="pin_saved">PIN kodu kaydedildi.</string>
+    <string name="pin_wrong">Yanlış PIN kodu.</string>
+    <string name="screen_lock_not_set">Bu telefonda ekran kilidi ayarlanmamış.</string>
+    <string name="settings_protected">Ayarlar korunuyor</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Kart okuyucuyu uyanık tut</string>
+    <string name="reader_keepalive_every">Her %1$d dakikada bir</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Karartıldığında parlaklık</string>
+    <string name="screen_off_when_idle">Boşta kalınca ekranı kapat</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d dk</string>
+    <string name="duration_hours">%1$d sa</string>
+    <string name="duration_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="button_text_size">Tutarların yazı boyutu</string>
+    <string name="other_amount_short">Diğer</string>
 </resources>

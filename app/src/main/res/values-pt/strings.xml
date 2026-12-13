@@ -11,14 +11,11 @@
     <string name="message">Mensagem:</string>
     <string name="transaction_code">Código da transação:</string>
     <string name="invalid_amount_input">Introduza valores válidos</string>
-    <string name="settings_saved">Definições guardadas com sucesso</string>
-    <string name="settings_save_failed">Não foi possível guardar as definições</string>
     <string name="donation_amount_settings">Valores dos donativos</string>
     <string name="button_1_amount">Valor do botão 1:</string>
     <string name="enter_amount">Introduza o valor</string>
     <string name="button_2_amount">Valor do botão 2:</string>
     <string name="button_3_amount">Valor do botão 3:</string>
-    <string name="button_save_settings">Guardar definições</string>
     <string name="affiliate_id">Chave de afiliado</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">A chave de afiliado parece ser inválida</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Nome de apresentação</string>
     <string name="display_name_hint">p. ex. Paróquia de São Miguel</string>
     <string name="status_logged_out">✖ Sessão SumUp não iniciada</string>
-    <string name="save_affiliate_key_first">Guarde a nova chave de afiliado antes de iniciar sessão.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Escolha um valor</string>
+    <string name="show_choose_amount">Mostrar «Escolha um valor» acima dos botões</string>
+    <string name="show_header">Mostrar o cabeçalho (logótipo e nome) no quiosque</string>
+    <string name="choose_logo">Escolher logótipo</string>
+    <string name="remove_logo">Remover logótipo</string>
+    <string name="logo_failed">Não foi possível carregar a imagem.</string>
+    <string name="other_amount_enabled">Mostrar o botão «Outro valor»</string>
+    <string name="other_amount">Outro valor</string>
+    <string name="other_amount_invalid">Introduza um valor superior a zero.</string>
+    <string name="dim_when_idle">Reduzir o brilho do ecrã quando inativo</string>
+    <string name="dim_off">Desativado</string>
+    <string name="dim_minutes">Após %1$d minutos</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Bateria fraca (%1$d%%) – ligue o carregador.</string>
+    <string name="warning_offline">Sem ligação à internet – não é possível pagar com cartão.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Segurança</string>
+    <string name="protection_mode">Proteger as definições</string>
+    <string name="protection_none">Sem proteção</string>
+    <string name="protection_pin">Código PIN</string>
+    <string name="protection_screen_lock">Bloqueio de ecrã do telemóvel</string>
+    <string name="set_pin">Definir código PIN</string>
+    <string name="enter_pin">Introduza o código PIN</string>
+    <string name="repeat_pin">Repita o código PIN</string>
+    <string name="pin_too_short">O código PIN deve ter pelo menos 4 dígitos.</string>
+    <string name="pin_mismatch">Os dois códigos PIN não coincidem.</string>
+    <string name="pin_saved">Código PIN guardado.</string>
+    <string name="pin_wrong">Código PIN incorreto.</string>
+    <string name="screen_lock_not_set">Este telemóvel não tem nenhum bloqueio de ecrã definido.</string>
+    <string name="settings_protected">As definições estão protegidas</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Manter o leitor de cartões ativo</string>
+    <string name="reader_keepalive_every">A cada %1$d minutos</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Brilho quando escurecido</string>
+    <string name="screen_off_when_idle">Desligar o ecrã quando inativo</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Tamanho do texto dos valores</string>
+    <string name="other_amount_short">Outro</string>
 </resources>

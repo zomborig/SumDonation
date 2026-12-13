@@ -11,14 +11,11 @@
     <string name="message">Mesaj:</string>
     <string name="transaction_code">Cod tranzacție:</string>
     <string name="invalid_amount_input">Introduceți sume valide</string>
-    <string name="settings_saved">Setările au fost salvate cu succes</string>
-    <string name="settings_save_failed">Setările nu au putut fi salvate</string>
     <string name="donation_amount_settings">Setarea sumelor de donație</string>
     <string name="button_1_amount">Suma butonului 1:</string>
     <string name="enter_amount">Introduceți suma</string>
     <string name="button_2_amount">Suma butonului 2:</string>
     <string name="button_3_amount">Suma butonului 3:</string>
-    <string name="button_save_settings">Salvează setările</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key pare să fie invalid</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Nume afișat</string>
     <string name="display_name_hint">de ex. Parohia Sfântul Mihail</string>
     <string name="status_logged_out">✖ Nu sunteți autentificat în SumUp</string>
-    <string name="save_affiliate_key_first">Salvați noul Affiliate Key înainte de autentificare.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Alegeți o sumă</string>
+    <string name="show_choose_amount">Afișează „Alegeți o sumă” deasupra butoanelor</string>
+    <string name="show_header">Afișează antetul (logo și nume) în modul chioșc</string>
+    <string name="choose_logo">Alege logo</string>
+    <string name="remove_logo">Elimină logo</string>
+    <string name="logo_failed">Imaginea nu a putut fi încărcată.</string>
+    <string name="other_amount_enabled">Afișează butonul „Altă sumă”</string>
+    <string name="other_amount">Altă sumă</string>
+    <string name="other_amount_invalid">Introduceți o sumă mai mare decât zero.</string>
+    <string name="dim_when_idle">Reduce luminozitatea ecranului la inactivitate</string>
+    <string name="dim_off">Dezactivat</string>
+    <string name="dim_minutes">După %1$d minute</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Baterie slabă (%1$d%%) – conectați încărcătorul.</string>
+    <string name="warning_offline">Nu există conexiune la internet – plățile cu cardul nu sunt posibile.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Securitate</string>
+    <string name="protection_mode">Protejează setările</string>
+    <string name="protection_none">Fără protecție</string>
+    <string name="protection_pin">Cod PIN</string>
+    <string name="protection_screen_lock">Blocarea ecranului telefonului</string>
+    <string name="set_pin">Setează codul PIN</string>
+    <string name="enter_pin">Introduceți codul PIN</string>
+    <string name="repeat_pin">Repetați codul PIN</string>
+    <string name="pin_too_short">Codul PIN trebuie să aibă cel puțin 4 cifre.</string>
+    <string name="pin_mismatch">Cele două coduri PIN nu coincid.</string>
+    <string name="pin_saved">Codul PIN a fost salvat.</string>
+    <string name="pin_wrong">Cod PIN greșit.</string>
+    <string name="screen_lock_not_set">Pe acest telefon nu este setată blocarea ecranului.</string>
+    <string name="settings_protected">Setările sunt protejate</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Menține cititorul de carduri activ</string>
+    <string name="reader_keepalive_every">La fiecare %1$d minute</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Luminozitate la estompare</string>
+    <string name="screen_off_when_idle">Oprește ecranul la inactivitate</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Dimensiunea textului sumelor</string>
+    <string name="other_amount_short">Altă</string>
 </resources>

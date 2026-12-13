@@ -11,14 +11,11 @@
     <string name="message">Viesti:</string>
     <string name="transaction_code">Tapahtumakoodi:</string>
     <string name="invalid_amount_input">Anna kelvolliset summat</string>
-    <string name="settings_saved">Asetukset tallennettu</string>
-    <string name="settings_save_failed">Asetusten tallennus epäonnistui</string>
     <string name="donation_amount_settings">Lahjoitussummien asetukset</string>
     <string name="button_1_amount">Painikkeen 1 summa:</string>
     <string name="enter_amount">Anna summa</string>
     <string name="button_2_amount">Painikkeen 2 summa:</string>
     <string name="button_3_amount">Painikkeen 3 summa:</string>
-    <string name="button_save_settings">Tallenna asetukset</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key vaikuttaa virheelliseltä</string>
@@ -50,5 +47,47 @@
     <string name="display_name">Näyttönimi</string>
     <string name="display_name_hint">esim. Pyhän Mikaelin seurakunta</string>
     <string name="status_logged_out">✖ Ei kirjautuneena SumUpiin</string>
-    <string name="save_affiliate_key_first">Tallenna uusi Affiliate Key ennen sisäänkirjautumista.</string>
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Valitse summa</string>
+    <string name="show_choose_amount">Näytä teksti ”Valitse summa” painikkeiden yläpuolella</string>
+    <string name="show_header">Näytä otsikko (logo ja nimi) kioskinäytöllä</string>
+    <string name="choose_logo">Valitse logo</string>
+    <string name="remove_logo">Poista logo</string>
+    <string name="logo_failed">Kuvaa ei voitu ladata.</string>
+    <string name="other_amount_enabled">Näytä ”Muu summa” -painike</string>
+    <string name="other_amount">Muu summa</string>
+    <string name="other_amount_invalid">Anna nollaa suurempi summa.</string>
+    <string name="dim_when_idle">Himmennä näyttö, kun laite on käyttämättä</string>
+    <string name="dim_off">Pois</string>
+    <string name="dim_minutes">%1$d minuutin kuluttua</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Akku vähissä (%1$d%%) – liitä laturi.</string>
+    <string name="warning_offline">Ei internetyhteyttä – korttimaksu ei ole mahdollinen.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Turvallisuus</string>
+    <string name="protection_mode">Suojaa asetukset</string>
+    <string name="protection_none">Ei suojausta</string>
+    <string name="protection_pin">PIN-koodi</string>
+    <string name="protection_screen_lock">Puhelimen näytön lukitus</string>
+    <string name="set_pin">Aseta PIN-koodi</string>
+    <string name="enter_pin">Anna PIN-koodi</string>
+    <string name="repeat_pin">Toista PIN-koodi</string>
+    <string name="pin_too_short">PIN-koodissa on oltava vähintään 4 numeroa.</string>
+    <string name="pin_mismatch">PIN-koodit eivät täsmää.</string>
+    <string name="pin_saved">PIN-koodi tallennettu.</string>
+    <string name="pin_wrong">Väärä PIN-koodi.</string>
+    <string name="screen_lock_not_set">Tähän puhelimeen ei ole asetettu näytön lukitusta.</string>
+    <string name="settings_protected">Asetukset on suojattu</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Pidä kortinlukija hereillä</string>
+    <string name="reader_keepalive_every">%1$d minuutin välein</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Kirkkaus himmennettynä</string>
+    <string name="screen_off_when_idle">Sammuta näyttö käyttämättömänä</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Summien tekstikoko</string>
+    <string name="other_amount_short">Muu</string>
 </resources>

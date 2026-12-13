@@ -28,6 +28,7 @@ final class ButtonColors {
     static final String DEFAULT_1 = "#0098D4";
     static final String DEFAULT_2 = "#FFCC00";
     static final String DEFAULT_3 = "#0098D4";
+    static final String DEFAULT_OTHER = "#ECEFF1";
 
     private ButtonColors() {
     }

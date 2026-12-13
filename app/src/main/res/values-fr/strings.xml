@@ -11,14 +11,11 @@
     <string name="message">Message :</string>
     <string name="transaction_code">Code de transaction :</string>
     <string name="invalid_amount_input">Veuillez saisir des montants valides</string>
-    <string name="settings_saved">Paramètres enregistrés avec succès</string>
-    <string name="settings_save_failed">Échec de l\'enregistrement des paramètres</string>
     <string name="donation_amount_settings">Montants des dons</string>
     <string name="button_1_amount">Montant du bouton 1 :</string>
     <string name="enter_amount">Saisir le montant</string>
     <string name="button_2_amount">Montant du bouton 2 :</string>
     <string name="button_3_amount">Montant du bouton 3 :</string>
-    <string name="button_save_settings">Enregistrer</string>
     <string name="affiliate_id">Clé d\'affiliation</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">La clé d\'affiliation semble invalide</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Nom affiché</string>
     <string name="display_name_hint">p. ex. Paroisse Saint-Michel</string>
     <string name="status_logged_out">✖ Non connecté à SumUp</string>
-    <string name="save_affiliate_key_first">Enregistrez la nouvelle clé d\'affiliation avant de vous connecter.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Choisissez un montant</string>
+    <string name="show_choose_amount">Afficher « Choisissez un montant » au-dessus des boutons</string>
+    <string name="show_header">Afficher l\'en-tête (logo et nom) sur la borne</string>
+    <string name="choose_logo">Choisir le logo</string>
+    <string name="remove_logo">Supprimer le logo</string>
+    <string name="logo_failed">L\'image n\'a pas pu être chargée.</string>
+    <string name="other_amount_enabled">Afficher le bouton « Autre montant »</string>
+    <string name="other_amount">Autre montant</string>
+    <string name="other_amount_invalid">Veuillez saisir un montant supérieur à zéro.</string>
+    <string name="dim_when_idle">Atténuer l\'écran en cas d\'inactivité</string>
+    <string name="dim_off">Désactivé</string>
+    <string name="dim_minutes">Après %1$d minutes</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Batterie faible (%1$d%%) – veuillez brancher le chargeur.</string>
+    <string name="warning_offline">Pas de connexion Internet – les paiements par carte sont impossibles.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Sécurité</string>
+    <string name="protection_mode">Protéger les paramètres</string>
+    <string name="protection_none">Aucune protection</string>
+    <string name="protection_pin">Code PIN</string>
+    <string name="protection_screen_lock">Verrouillage d\'écran du téléphone</string>
+    <string name="set_pin">Définir le code PIN</string>
+    <string name="enter_pin">Saisissez le code PIN</string>
+    <string name="repeat_pin">Répétez le code PIN</string>
+    <string name="pin_too_short">Le code PIN doit comporter au moins 4 chiffres.</string>
+    <string name="pin_mismatch">Les deux codes PIN ne correspondent pas.</string>
+    <string name="pin_saved">Code PIN enregistré.</string>
+    <string name="pin_wrong">Code PIN incorrect.</string>
+    <string name="screen_lock_not_set">Aucun verrouillage d\'écran n\'est défini sur ce téléphone.</string>
+    <string name="settings_protected">Les paramètres sont protégés</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Garder le lecteur de cartes actif</string>
+    <string name="reader_keepalive_every">Toutes les %1$d minutes</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Luminosité en veille</string>
+    <string name="screen_off_when_idle">Éteindre l’écran en cas d’inactivité</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Taille du texte des montants</string>
+    <string name="other_amount_short">Autre</string>
 </resources>

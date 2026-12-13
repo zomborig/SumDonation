@@ -11,14 +11,11 @@
     <string name="message">Messaggio:</string>
     <string name="transaction_code">Codice transazione:</string>
     <string name="invalid_amount_input">Inserisca importi validi</string>
-    <string name="settings_saved">Impostazioni salvate con successo</string>
-    <string name="settings_save_failed">Salvataggio delle impostazioni non riuscito</string>
     <string name="donation_amount_settings">Importi delle donazioni</string>
     <string name="button_1_amount">Importo pulsante 1:</string>
     <string name="enter_amount">Inserisci importo</string>
     <string name="button_2_amount">Importo pulsante 2:</string>
     <string name="button_3_amount">Importo pulsante 3:</string>
-    <string name="button_save_settings">Salva impostazioni</string>
     <string name="affiliate_id">Chiave Affiliate</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">La chiave Affiliate non sembra valida</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Nome visualizzato</string>
     <string name="display_name_hint">es. Parrocchia di San Michele</string>
     <string name="status_logged_out">✖ Accesso a SumUp non effettuato</string>
-    <string name="save_affiliate_key_first">Salvi la nuova chiave Affiliate prima di accedere.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Scegli un importo</string>
+    <string name="show_choose_amount">Mostra «Scegli un importo» sopra i pulsanti</string>
+    <string name="show_header">Mostra l\'intestazione (logo e nome) nel chiosco</string>
+    <string name="choose_logo">Scegli logo</string>
+    <string name="remove_logo">Rimuovi logo</string>
+    <string name="logo_failed">Impossibile caricare l\'immagine.</string>
+    <string name="other_amount_enabled">Mostra il pulsante «Altro importo»</string>
+    <string name="other_amount">Altro importo</string>
+    <string name="other_amount_invalid">Inserisca un importo maggiore di zero.</string>
+    <string name="dim_when_idle">Attenua lo schermo quando inattivo</string>
+    <string name="dim_off">Disattivato</string>
+    <string name="dim_minutes">Dopo %1$d minuti</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Batteria scarica (%1$d%%) – collegare il caricabatterie.</string>
+    <string name="warning_offline">Nessuna connessione a Internet – i pagamenti con carta non sono possibili.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Sicurezza</string>
+    <string name="protection_mode">Proteggi le impostazioni</string>
+    <string name="protection_none">Nessuna protezione</string>
+    <string name="protection_pin">Codice PIN</string>
+    <string name="protection_screen_lock">Blocco schermo del telefono</string>
+    <string name="set_pin">Imposta codice PIN</string>
+    <string name="enter_pin">Inserisca il codice PIN</string>
+    <string name="repeat_pin">Ripeta il codice PIN</string>
+    <string name="pin_too_short">Il codice PIN deve contenere almeno 4 cifre.</string>
+    <string name="pin_mismatch">I due codici PIN non corrispondono.</string>
+    <string name="pin_saved">Codice PIN salvato.</string>
+    <string name="pin_wrong">Codice PIN errato.</string>
+    <string name="screen_lock_not_set">Nessun blocco schermo impostato su questo telefono.</string>
+    <string name="settings_protected">Le impostazioni sono protette</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Mantieni attivo il lettore di carte</string>
+    <string name="reader_keepalive_every">Ogni %1$d minuti</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Luminosità quando attenuato</string>
+    <string name="screen_off_when_idle">Spegni lo schermo quando inattivo</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Dimensione del testo degli importi</string>
+    <string name="other_amount_short">Altro</string>
 </resources>

@@ -11,14 +11,11 @@
     <string name="message">Komunikat:</string>
     <string name="transaction_code">Kod transakcji:</string>
     <string name="invalid_amount_input">Proszę wprowadzić prawidłowe kwoty</string>
-    <string name="settings_saved">Ustawienia zostały zapisane</string>
-    <string name="settings_save_failed">Nie udało się zapisać ustawień</string>
     <string name="donation_amount_settings">Kwoty darowizn</string>
     <string name="button_1_amount">Kwota przycisku 1:</string>
     <string name="enter_amount">Wpisz kwotę</string>
     <string name="button_2_amount">Kwota przycisku 2:</string>
     <string name="button_3_amount">Kwota przycisku 3:</string>
-    <string name="button_save_settings">Zapisz ustawienia</string>
     <string name="affiliate_id">Klucz Affiliate</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Klucz Affiliate wydaje się nieprawidłowy</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Nazwa wyświetlana</string>
     <string name="display_name_hint">np. Parafia św. Michała</string>
     <string name="status_logged_out">✖ Nie zalogowano do SumUp</string>
-    <string name="save_affiliate_key_first">Przed zalogowaniem zapisz nowy klucz Affiliate.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Wybierz kwotę</string>
+    <string name="show_choose_amount">Pokaż „Wybierz kwotę” nad przyciskami</string>
+    <string name="show_header">Pokaż nagłówek (logo i nazwę) w kiosku</string>
+    <string name="choose_logo">Wybierz logo</string>
+    <string name="remove_logo">Usuń logo</string>
+    <string name="logo_failed">Nie udało się wczytać obrazu.</string>
+    <string name="other_amount_enabled">Pokaż przycisk „Inna kwota”</string>
+    <string name="other_amount">Inna kwota</string>
+    <string name="other_amount_invalid">Wpisz kwotę większą od zera.</string>
+    <string name="dim_when_idle">Przyciemnij ekran podczas bezczynności</string>
+    <string name="dim_off">Wyłączone</string>
+    <string name="dim_minutes">Po %1$d min</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Niski poziom baterii (%1$d%%) – podłącz ładowarkę.</string>
+    <string name="warning_offline">Brak połączenia z internetem – płatności kartą nie są możliwe.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Bezpieczeństwo</string>
+    <string name="protection_mode">Chroń ustawienia</string>
+    <string name="protection_none">Brak ochrony</string>
+    <string name="protection_pin">Kod PIN</string>
+    <string name="protection_screen_lock">Blokada ekranu telefonu</string>
+    <string name="set_pin">Ustaw kod PIN</string>
+    <string name="enter_pin">Wpisz kod PIN</string>
+    <string name="repeat_pin">Powtórz kod PIN</string>
+    <string name="pin_too_short">Kod PIN musi mieć co najmniej 4 cyfry.</string>
+    <string name="pin_mismatch">Oba kody PIN nie są zgodne.</string>
+    <string name="pin_saved">Kod PIN zapisany.</string>
+    <string name="pin_wrong">Błędny kod PIN.</string>
+    <string name="screen_lock_not_set">Na tym telefonie nie ustawiono blokady ekranu.</string>
+    <string name="settings_protected">Ustawienia są chronione</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Utrzymuj czytnik kart w gotowości</string>
+    <string name="reader_keepalive_every">Co %1$d min</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Jasność po przyciemnieniu</string>
+    <string name="screen_off_when_idle">Wyłącz ekran przy bezczynności</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d godz.</string>
+    <string name="duration_hours_minutes">%1$d godz. %2$d min</string>
+    <string name="button_text_size">Rozmiar tekstu kwot</string>
+    <string name="other_amount_short">Inna</string>
 </resources>

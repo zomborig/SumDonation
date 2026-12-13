@@ -11,14 +11,11 @@
     <string name="message">Üzenet:</string>
     <string name="transaction_code">Tranzakció azonosító:</string>
     <string name="invalid_amount_input">Érvényes összegeket adjon meg</string>
-    <string name="settings_saved">Beállítások sikeresen mentve.</string>
-    <string name="settings_save_failed">Nem sikerült menteni.</string>
     <string name="donation_amount_settings">Adomány összegek beállítása</string>
     <string name="enter_amount">Adja meg az összeget</string>
     <string name="button_1_amount">1. gomb összeg:</string>
     <string name="button_2_amount">2. gomb összeg:</string>
     <string name="button_3_amount">3. gomb összeg:</string>
-    <string name="button_save_settings">Mentés</string>
     <string name="affiliate_id">Partner Kulcs</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">A Partner Kulcs nem tűnik megfelelőnek</string>
@@ -50,5 +47,47 @@
     <string name="display_name">Megjelenítendő név</string>
     <string name="display_name_hint">pl. Szent Mihály Plébánia</string>
     <string name="status_logged_out">✖ Nincs bejelentkezve a SumUp-ba</string>
-    <string name="save_affiliate_key_first">Bejelentkezés előtt mentse az új Partner Kulcsot.</string>
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Válasszon összeget</string>
+    <string name="show_choose_amount">„Válasszon összeget” felirat a gombok fölött</string>
+    <string name="show_header">Fejléc (logó és név) a kiosk képernyőn</string>
+    <string name="choose_logo">Logó kiválasztása</string>
+    <string name="remove_logo">Logó törlése</string>
+    <string name="logo_failed">A képet nem sikerült betölteni.</string>
+    <string name="other_amount_enabled">„Egyéb összeg” gomb megjelenítése</string>
+    <string name="other_amount">Egyéb összeg</string>
+    <string name="other_amount_invalid">Kérjük, nullánál nagyobb összeget adjon meg.</string>
+    <string name="dim_when_idle">Képernyő halványítása tétlenségnél</string>
+    <string name="dim_off">Ki</string>
+    <string name="dim_minutes">%1$d perc után</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Alacsony töltöttség (%1$d%%) – csatlakoztassa a töltőt.</string>
+    <string name="warning_offline">Nincs internetkapcsolat – kártyás fizetés nem lehetséges.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Biztonság</string>
+    <string name="protection_mode">A beállítások védelme</string>
+    <string name="protection_none">Nincs védelem</string>
+    <string name="protection_pin">PIN kód</string>
+    <string name="protection_screen_lock">A telefon képernyőzára</string>
+    <string name="set_pin">PIN kód beállítása</string>
+    <string name="enter_pin">Adja meg a PIN kódot</string>
+    <string name="repeat_pin">Ismételje meg a PIN kódot</string>
+    <string name="pin_too_short">A PIN kód legalább 4 számjegyből álljon.</string>
+    <string name="pin_mismatch">A két PIN kód nem egyezik.</string>
+    <string name="pin_saved">PIN kód elmentve.</string>
+    <string name="pin_wrong">Hibás PIN kód.</string>
+    <string name="screen_lock_not_set">Ezen a telefonon nincs beállítva képernyőzár.</string>
+    <string name="settings_protected">A beállítások védettek</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Kártyaolvasó ébrentartása</string>
+    <string name="reader_keepalive_every">%1$d percenként</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Fényerő halványításkor</string>
+    <string name="screen_off_when_idle">Képernyő kikapcsolása tétlenségnél</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d perc</string>
+    <string name="duration_hours">%1$d óra</string>
+    <string name="duration_hours_minutes">%1$d óra %2$d perc</string>
+    <string name="button_text_size">Az összegek betűmérete</string>
+    <string name="other_amount_short">Egyéb</string>
 </resources>

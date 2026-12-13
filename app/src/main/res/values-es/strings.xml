@@ -11,14 +11,11 @@
     <string name="message">Mensaje:</string>
     <string name="transaction_code">Código de transacción:</string>
     <string name="invalid_amount_input">Introduzca importes válidos</string>
-    <string name="settings_saved">Ajustes guardados correctamente</string>
-    <string name="settings_save_failed">No se pudieron guardar los ajustes</string>
     <string name="donation_amount_settings">Importes de las donaciones</string>
     <string name="button_1_amount">Importe del botón 1:</string>
     <string name="enter_amount">Introduzca el importe</string>
     <string name="button_2_amount">Importe del botón 2:</string>
     <string name="button_3_amount">Importe del botón 3:</string>
-    <string name="button_save_settings">Guardar ajustes</string>
     <string name="affiliate_id">Clave de afiliado</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">La clave de afiliado parece no ser válida</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Nombre visible</string>
     <string name="display_name_hint">p. ej. Parroquia de San Miguel</string>
     <string name="status_logged_out">✖ Sesión de SumUp no iniciada</string>
-    <string name="save_affiliate_key_first">Guarde la nueva clave de afiliado antes de iniciar sesión.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Elija un importe</string>
+    <string name="show_choose_amount">Mostrar «Elija un importe» sobre los botones</string>
+    <string name="show_header">Mostrar el encabezado (logotipo y nombre) en el quiosco</string>
+    <string name="choose_logo">Elegir logotipo</string>
+    <string name="remove_logo">Quitar logotipo</string>
+    <string name="logo_failed">No se pudo cargar la imagen.</string>
+    <string name="other_amount_enabled">Mostrar el botón «Otro importe»</string>
+    <string name="other_amount">Otro importe</string>
+    <string name="other_amount_invalid">Introduzca un importe mayor que cero.</string>
+    <string name="dim_when_idle">Atenuar la pantalla cuando esté inactiva</string>
+    <string name="dim_off">Desactivado</string>
+    <string name="dim_minutes">Después de %1$d minutos</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Batería baja (%1$d%%) – conecte el cargador.</string>
+    <string name="warning_offline">Sin conexión a internet – no es posible pagar con tarjeta.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Seguridad</string>
+    <string name="protection_mode">Proteger los ajustes</string>
+    <string name="protection_none">Sin protección</string>
+    <string name="protection_pin">Código PIN</string>
+    <string name="protection_screen_lock">Bloqueo de pantalla del teléfono</string>
+    <string name="set_pin">Establecer código PIN</string>
+    <string name="enter_pin">Introduzca el código PIN</string>
+    <string name="repeat_pin">Repita el código PIN</string>
+    <string name="pin_too_short">El código PIN debe tener al menos 4 dígitos.</string>
+    <string name="pin_mismatch">Los dos códigos PIN no coinciden.</string>
+    <string name="pin_saved">Código PIN guardado.</string>
+    <string name="pin_wrong">Código PIN incorrecto.</string>
+    <string name="screen_lock_not_set">Este teléfono no tiene configurado ningún bloqueo de pantalla.</string>
+    <string name="settings_protected">Los ajustes están protegidos</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Mantener activo el lector de tarjetas</string>
+    <string name="reader_keepalive_every">Cada %1$d minutos</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Brillo al atenuar</string>
+    <string name="screen_off_when_idle">Apagar la pantalla en inactividad</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Tamaño del texto de los importes</string>
+    <string name="other_amount_short">Otro</string>
 </resources>

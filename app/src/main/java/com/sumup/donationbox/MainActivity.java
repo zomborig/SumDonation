@@ -27,8 +27,8 @@ public class MainActivity extends BaseActivity {
         openKioskModeButton.setOnClickListener(v -> openKiosk());
 
         Button settingsButton = findViewById(R.id.button_settings);
-        settingsButton.setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, SettingsActivity.class)));
+        // The settings may be protected by a PIN code or the phone's screen lock
+        settingsButton.setOnClickListener(v -> SettingsLock.unlock(this, this::openSettings));
 
         // Initialize SharedPreferences with default values if not already set
         initializeDefaultSettings();
@@ -47,6 +47,19 @@ public class MainActivity extends BaseActivity {
         super.onResume();
         // Login state may have changed in the settings or in the kiosk
         mStatusText.setText(AccountStatus.describe(this));
+    }
+
+    private void openSettings() {
+        startActivity(new Intent(MainActivity.this, SettingsActivity.class));
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        // Phone screen lock confirmed
+        if (requestCode == SettingsLock.REQUEST_CODE_UNLOCK && resultCode == RESULT_OK) {
+            openSettings();
+        }
     }
 
     private void openKiosk() {

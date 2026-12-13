@@ -11,14 +11,11 @@
     <string name="message">Zpráva:</string>
     <string name="transaction_code">Kód transakce:</string>
     <string name="invalid_amount_input">Zadejte platné částky</string>
-    <string name="settings_saved">Nastavení bylo úspěšně uloženo</string>
-    <string name="settings_save_failed">Nastavení se nepodařilo uložit</string>
     <string name="donation_amount_settings">Nastavení částek darů</string>
     <string name="button_1_amount">Částka tlačítka 1:</string>
     <string name="enter_amount">Zadejte částku</string>
     <string name="button_2_amount">Částka tlačítka 2:</string>
     <string name="button_3_amount">Částka tlačítka 3:</string>
-    <string name="button_save_settings">Uložit nastavení</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key se zdá být neplatný</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Zobrazované jméno</string>
     <string name="display_name_hint">např. Farnost sv. Michala</string>
     <string name="status_logged_out">✖ Nejste přihlášeni k SumUp</string>
-    <string name="save_affiliate_key_first">Před přihlášením uložte nový Affiliate Key.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Vyberte částku</string>
+    <string name="show_choose_amount">Zobrazit nad tlačítky text „Vyberte částku“</string>
+    <string name="show_header">Zobrazit na kiosku záhlaví (logo a název)</string>
+    <string name="choose_logo">Vybrat logo</string>
+    <string name="remove_logo">Odebrat logo</string>
+    <string name="logo_failed">Obrázek se nepodařilo načíst.</string>
+    <string name="other_amount_enabled">Zobrazit tlačítko „Jiná částka“</string>
+    <string name="other_amount">Jiná částka</string>
+    <string name="other_amount_invalid">Zadejte částku větší než nula.</string>
+    <string name="dim_when_idle">Ztlumit obrazovku při nečinnosti</string>
+    <string name="dim_off">Vypnuto</string>
+    <string name="dim_minutes">Po %1$d min.</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Slabá baterie (%1$d %%) – připojte prosím nabíječku.</string>
+    <string name="warning_offline">Žádné připojení k internetu – platby kartou nejsou možné.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Zabezpečení</string>
+    <string name="protection_mode">Chránit nastavení</string>
+    <string name="protection_none">Bez ochrany</string>
+    <string name="protection_pin">PIN kód</string>
+    <string name="protection_screen_lock">Zámek obrazovky telefonu</string>
+    <string name="set_pin">Nastavit PIN kód</string>
+    <string name="enter_pin">Zadejte PIN kód</string>
+    <string name="repeat_pin">Zopakujte PIN kód</string>
+    <string name="pin_too_short">PIN kód musí mít alespoň 4 číslice.</string>
+    <string name="pin_mismatch">Zadané PIN kódy se neshodují.</string>
+    <string name="pin_saved">PIN kód byl uložen.</string>
+    <string name="pin_wrong">Nesprávný PIN kód.</string>
+    <string name="screen_lock_not_set">V tomto telefonu není nastaven zámek obrazovky.</string>
+    <string name="settings_protected">Nastavení jsou chráněna</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Udržovat čtečku karet aktivní</string>
+    <string name="reader_keepalive_every">Každých %1$d min</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Jas při ztlumení</string>
+    <string name="screen_off_when_idle">Vypnout obrazovku při nečinnosti</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Velikost písma částek</string>
+    <string name="other_amount_short">Jiná</string>
 </resources>

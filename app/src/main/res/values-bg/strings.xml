@@ -11,14 +11,11 @@
     <string name="message">Съобщение:</string>
     <string name="transaction_code">Код на транзакцията:</string>
     <string name="invalid_amount_input">Въведете валидни суми</string>
-    <string name="settings_saved">Настройките са запазени успешно</string>
-    <string name="settings_save_failed">Настройките не можаха да бъдат запазени</string>
     <string name="donation_amount_settings">Настройки на сумите за дарение</string>
     <string name="button_1_amount">Сума на бутон 1:</string>
     <string name="enter_amount">Въведете сума</string>
     <string name="button_2_amount">Сума на бутон 2:</string>
     <string name="button_3_amount">Сума на бутон 3:</string>
-    <string name="button_save_settings">Запази настройките</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key изглежда невалиден</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Показвано име</string>
     <string name="display_name_hint">напр. Енория „Свети Михаил“</string>
     <string name="status_logged_out">✖ Не сте влезли в SumUp</string>
-    <string name="save_affiliate_key_first">Запазете новия Affiliate Key преди вход.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Изберете сума</string>
+    <string name="show_choose_amount">Показване на „Изберете сума“ над бутоните</string>
+    <string name="show_header">Показване на заглавна част (лого и име) в kiosk</string>
+    <string name="choose_logo">Избор на лого</string>
+    <string name="remove_logo">Премахване на логото</string>
+    <string name="logo_failed">Изображението не можа да се зареди.</string>
+    <string name="other_amount_enabled">Показване на бутон „Друга сума“</string>
+    <string name="other_amount">Друга сума</string>
+    <string name="other_amount_invalid">Моля, въведете сума, по-голяма от нула.</string>
+    <string name="dim_when_idle">Затъмняване на екрана при неактивност</string>
+    <string name="dim_off">Изкл.</string>
+    <string name="dim_minutes">След %1$d мин.</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Ниска батерия (%1$d%%) – моля, свържете зарядното устройство.</string>
+    <string name="warning_offline">Няма връзка с интернет – плащанията с карта не са възможни.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Сигурност</string>
+    <string name="protection_mode">Защита на настройките</string>
+    <string name="protection_none">Без защита</string>
+    <string name="protection_pin">PIN код</string>
+    <string name="protection_screen_lock">Заключване на екрана на телефона</string>
+    <string name="set_pin">Задаване на PIN код</string>
+    <string name="enter_pin">Въведете PIN кода</string>
+    <string name="repeat_pin">Повторете PIN кода</string>
+    <string name="pin_too_short">PIN кодът трябва да е поне 4 цифри.</string>
+    <string name="pin_mismatch">Двата PIN кода не съвпадат.</string>
+    <string name="pin_saved">PIN кодът е запазен.</string>
+    <string name="pin_wrong">Грешен PIN код.</string>
+    <string name="screen_lock_not_set">На този телефон не е зададено заключване на екрана.</string>
+    <string name="settings_protected">Настройките са защитени</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Поддържай четеца на карти активен</string>
+    <string name="reader_keepalive_every">На всеки %1$d мин.</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Яркост при затъмняване</string>
+    <string name="screen_off_when_idle">Изключване на екрана при неактивност</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d мин</string>
+    <string name="duration_hours">%1$d ч</string>
+    <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="button_text_size">Размер на текста на сумите</string>
+    <string name="other_amount_short">Друга</string>
 </resources>

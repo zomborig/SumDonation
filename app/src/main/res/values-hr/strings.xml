@@ -11,14 +11,11 @@
     <string name="message">Poruka:</string>
     <string name="transaction_code">Kod transakcije:</string>
     <string name="invalid_amount_input">Unesite valjane iznose</string>
-    <string name="settings_saved">Postavke su uspješno spremljene</string>
-    <string name="settings_save_failed">Spremanje postavki nije uspjelo</string>
     <string name="donation_amount_settings">Postavke iznosa donacija</string>
     <string name="button_1_amount">Iznos gumba 1:</string>
     <string name="enter_amount">Unesite iznos</string>
     <string name="button_2_amount">Iznos gumba 2:</string>
     <string name="button_3_amount">Iznos gumba 3:</string>
-    <string name="button_save_settings">Spremi postavke</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key izgleda neispravno</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Prikazano ime</string>
     <string name="display_name_hint">npr. Župa sv. Mihovila</string>
     <string name="status_logged_out">✖ Niste prijavljeni u SumUp</string>
-    <string name="save_affiliate_key_first">Spremite novi Affiliate Key prije prijave.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Odaberite iznos</string>
+    <string name="show_choose_amount">Prikaži „Odaberite iznos” iznad gumba</string>
+    <string name="show_header">Prikaži zaglavlje (logotip i naziv) u kiosku</string>
+    <string name="choose_logo">Odaberi logotip</string>
+    <string name="remove_logo">Ukloni logotip</string>
+    <string name="logo_failed">Slika se nije mogla učitati.</string>
+    <string name="other_amount_enabled">Prikaži gumb „Drugi iznos”</string>
+    <string name="other_amount">Drugi iznos</string>
+    <string name="other_amount_invalid">Unesite iznos veći od nule.</string>
+    <string name="dim_when_idle">Zatamni zaslon kad je u mirovanju</string>
+    <string name="dim_off">Isključeno</string>
+    <string name="dim_minutes">Nakon %1$d min</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Slaba baterija (%1$d%%) – priključite punjač.</string>
+    <string name="warning_offline">Nema internetske veze – plaćanje karticom nije moguće.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Sigurnost</string>
+    <string name="protection_mode">Zaštiti postavke</string>
+    <string name="protection_none">Bez zaštite</string>
+    <string name="protection_pin">PIN kod</string>
+    <string name="protection_screen_lock">Zaključavanje zaslona telefona</string>
+    <string name="set_pin">Postavi PIN kod</string>
+    <string name="enter_pin">Unesite PIN kod</string>
+    <string name="repeat_pin">Ponovite PIN kod</string>
+    <string name="pin_too_short">PIN kod mora imati najmanje 4 znamenke.</string>
+    <string name="pin_mismatch">Dva PIN koda se ne podudaraju.</string>
+    <string name="pin_saved">PIN kod je spremljen.</string>
+    <string name="pin_wrong">Pogrešan PIN kod.</string>
+    <string name="screen_lock_not_set">Na ovom telefonu nije postavljeno zaključavanje zaslona.</string>
+    <string name="settings_protected">Postavke su zaštićene</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Održavaj čitač kartica aktivnim</string>
+    <string name="reader_keepalive_every">Svakih %1$d min</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Svjetlina pri zatamnjenju</string>
+    <string name="screen_off_when_idle">Isključi zaslon pri neaktivnosti</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="button_text_size">Veličina teksta iznosa</string>
+    <string name="other_amount_short">Drugo</string>
 </resources>

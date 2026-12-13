@@ -11,14 +11,11 @@
     <string name="message">Bericht:</string>
     <string name="transaction_code">Transactiecode:</string>
     <string name="invalid_amount_input">Voer geldige bedragen in</string>
-    <string name="settings_saved">Instellingen succesvol opgeslagen</string>
-    <string name="settings_save_failed">Instellingen opslaan mislukt</string>
     <string name="donation_amount_settings">Donatiebedragen</string>
     <string name="button_1_amount">Bedrag knop 1:</string>
     <string name="enter_amount">Voer bedrag in</string>
     <string name="button_2_amount">Bedrag knop 2:</string>
     <string name="button_3_amount">Bedrag knop 3:</string>
-    <string name="button_save_settings">Instellingen opslaan</string>
     <string name="affiliate_id">Affiliate-sleutel</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">De affiliate-sleutel lijkt ongeldig</string>
@@ -50,6 +47,48 @@
     <string name="display_name">Weergavenaam</string>
     <string name="display_name_hint">bijv. Parochie Sint-Michaël</string>
     <string name="status_logged_out">✖ Niet ingelogd bij SumUp</string>
-    <string name="save_affiliate_key_first">Sla de nieuwe affiliate-sleutel op voordat u inlogt.</string>
 
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Kies een bedrag</string>
+    <string name="show_choose_amount">„Kies een bedrag” boven de knoppen tonen</string>
+    <string name="show_header">Koptekst (logo en naam) in de kiosk tonen</string>
+    <string name="choose_logo">Logo kiezen</string>
+    <string name="remove_logo">Logo verwijderen</string>
+    <string name="logo_failed">De afbeelding kon niet worden geladen.</string>
+    <string name="other_amount_enabled">Knop „Ander bedrag” tonen</string>
+    <string name="other_amount">Ander bedrag</string>
+    <string name="other_amount_invalid">Voer een bedrag groter dan nul in.</string>
+    <string name="dim_when_idle">Scherm dimmen bij inactiviteit</string>
+    <string name="dim_off">Uit</string>
+    <string name="dim_minutes">Na %1$d minuten</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Accu bijna leeg (%1$d%%) – sluit de oplader aan.</string>
+    <string name="warning_offline">Geen internetverbinding – betalen met een kaart is niet mogelijk.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Beveiliging</string>
+    <string name="protection_mode">Instellingen beveiligen</string>
+    <string name="protection_none">Geen beveiliging</string>
+    <string name="protection_pin">Pincode</string>
+    <string name="protection_screen_lock">Schermvergrendeling van de telefoon</string>
+    <string name="set_pin">Pincode instellen</string>
+    <string name="enter_pin">Voer de pincode in</string>
+    <string name="repeat_pin">Herhaal de pincode</string>
+    <string name="pin_too_short">De pincode moet uit minstens 4 cijfers bestaan.</string>
+    <string name="pin_mismatch">De twee pincodes komen niet overeen.</string>
+    <string name="pin_saved">Pincode opgeslagen.</string>
+    <string name="pin_wrong">Onjuiste pincode.</string>
+    <string name="screen_lock_not_set">Op deze telefoon is geen schermvergrendeling ingesteld.</string>
+    <string name="settings_protected">De instellingen zijn beveiligd</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Kaartlezer actief houden</string>
+    <string name="reader_keepalive_every">Elke %1$d minuten</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Helderheid bij dimmen</string>
+    <string name="screen_off_when_idle">Scherm uitschakelen bij inactiviteit</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d u</string>
+    <string name="duration_hours_minutes">%1$d u %2$d min</string>
+    <string name="button_text_size">Tekstgrootte van de bedragen</string>
+    <string name="other_amount_short">Ander</string>
 </resources>

@@ -11,14 +11,11 @@
     <string name="message">Melding:</string>
     <string name="transaction_code">Transaksjonskode:</string>
     <string name="invalid_amount_input">Skriv inn gyldige beløp</string>
-    <string name="settings_saved">Innstillingene er lagret</string>
-    <string name="settings_save_failed">Kunne ikke lagre innstillingene</string>
     <string name="donation_amount_settings">Innstillinger for gavebeløp</string>
     <string name="button_1_amount">Beløp for knapp 1:</string>
     <string name="enter_amount">Skriv inn beløp</string>
     <string name="button_2_amount">Beløp for knapp 2:</string>
     <string name="button_3_amount">Beløp for knapp 3:</string>
-    <string name="button_save_settings">Lagre innstillinger</string>
     <string name="affiliate_id">Affiliate Key</string>
     <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
     <string name="invalid_affiliate_id_input">Affiliate Key ser ut til å være ugyldig</string>
@@ -50,5 +47,47 @@
     <string name="display_name">Visningsnavn</string>
     <string name="display_name_hint">f.eks. St. Mikaels menighet</string>
     <string name="status_logged_out">✖ Ikke logget inn på SumUp</string>
-    <string name="save_affiliate_key_first">Lagre den nye Affiliate Key før du logger inn.</string>
+    <!-- Kiosk appearance -->
+    <string name="kiosk_choose_amount">Velg et beløp</string>
+    <string name="show_choose_amount">Vis teksten «Velg et beløp» over knappene</string>
+    <string name="show_header">Vis overskrift (logo og navn) på kioskskjermen</string>
+    <string name="choose_logo">Velg logo</string>
+    <string name="remove_logo">Fjern logo</string>
+    <string name="logo_failed">Bildet kunne ikke lastes inn.</string>
+    <string name="other_amount_enabled">Vis knappen «Annet beløp»</string>
+    <string name="other_amount">Annet beløp</string>
+    <string name="other_amount_invalid">Skriv inn et beløp større enn null.</string>
+    <string name="dim_when_idle">Dimm skjermen ved inaktivitet</string>
+    <string name="dim_off">Av</string>
+    <string name="dim_minutes">Etter %1$d minutter</string>
+    <!-- Warnings on the kiosk -->
+    <string name="warning_battery_low">Lavt batteri (%1$d%%) – koble til laderen.</string>
+    <string name="warning_offline">Ingen internettforbindelse – kortbetaling er ikke mulig.</string>
+    <!-- Settings protection -->
+    <string name="section_security">Sikkerhet</string>
+    <string name="protection_mode">Beskytt innstillingene</string>
+    <string name="protection_none">Ingen beskyttelse</string>
+    <string name="protection_pin">PIN-kode</string>
+    <string name="protection_screen_lock">Telefonens skjermlås</string>
+    <string name="set_pin">Angi PIN-kode</string>
+    <string name="enter_pin">Skriv inn PIN-koden</string>
+    <string name="repeat_pin">Gjenta PIN-koden</string>
+    <string name="pin_too_short">PIN-koden må ha minst 4 sifre.</string>
+    <string name="pin_mismatch">De to PIN-kodene stemmer ikke overens.</string>
+    <string name="pin_saved">PIN-koden er lagret.</string>
+    <string name="pin_wrong">Feil PIN-kode.</string>
+    <string name="screen_lock_not_set">Det er ikke angitt skjermlås på denne telefonen.</string>
+    <string name="settings_protected">Innstillingene er beskyttet</string>
+    <!-- Card reader keep-alive -->
+    <string name="reader_keepalive">Hold kortleseren våken</string>
+    <string name="reader_keepalive_every">Hvert %1$d. minutt</string>
+    <!-- Screen when idle -->
+    <string name="dim_brightness">Lysstyrke ved demping</string>
+    <string name="screen_off_when_idle">Slå av skjermen ved inaktivitet</string>
+    <!-- Durations -->
+    <string name="duration_minutes">%1$d min</string>
+    <string name="duration_hours">%1$d t</string>
+    <string name="duration_hours_minutes">%1$d t %2$d min</string>
+    <string name="button_text_size">Tekststørrelse for beløpene</string>
+    <string name="other_amount_short">Annet</string>
 </resources>
