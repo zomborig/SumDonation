@@ -17,6 +17,17 @@
 <!--        android:layout_gravity="center"-->
 <!--        android:layout_marginBottom="16dp"/>-->
 
+    <!-- Display name from the settings; hidden when not set -->
+    <TextView
+        android:id="@+id/kiosk_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:gravity="center"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/payment_buttons_layout"
         android:layout_width="match_parent"

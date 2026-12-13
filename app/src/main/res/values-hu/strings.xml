@@ -37,4 +37,14 @@
     <string name="payment_no_data">A fizetés nem adott vissza adatot.</string>
     <string name="not_available">nincs</string>
     <string name="kiosk_mode_title">Kirakat mód</string>
+    <string name="status_title">Állapot</string>
+    <string name="section_account">SumUp fiók</string>
+    <string name="section_card_reader">Kártyaolvasó</string>
+    <string name="auto_start_kiosk">Indításkor rögtön Kirakat mód</string>
+    <string name="status_logged_in">✔ Bejelentkezve – kereskedő: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Bejelentkezve – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Megjelenítendő név</string>
+    <string name="display_name_hint">pl. Szent Mihály Plébánia</string>
+    <string name="status_logged_out">✖ Nincs bejelentkezve a SumUp-ba</string>
+    <string name="save_affiliate_key_first">Bejelentkezés előtt mentse az új Partner Kulcsot.</string>
 </resources>

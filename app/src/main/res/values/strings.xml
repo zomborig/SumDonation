@@ -37,5 +37,15 @@
     <string name="payment_no_data">The payment returned no data.</string>
     <string name="not_available">N/A</string>
     <string name="kiosk_mode_title">Kiosk Mode</string>
+    <string name="status_title">Status</string>
+    <string name="section_account">SumUp account</string>
+    <string name="section_card_reader">Card reader</string>
+    <string name="auto_start_kiosk">Open kiosk mode when the app starts</string>
+    <string name="status_logged_in">✔ Logged in – merchant: %1$s, %2$s</string>
+    <string name="status_logged_in_named">✔ Logged in – %1$s (%2$s, %3$s)</string>
+    <string name="display_name">Display name</string>
+    <string name="display_name_hint">e.g. St. Michael\'s Parish</string>
+    <string name="status_logged_out">✖ Not logged in to SumUp</string>
+    <string name="save_affiliate_key_first">Save the new affiliate key before logging in.</string>
 
 </resources>

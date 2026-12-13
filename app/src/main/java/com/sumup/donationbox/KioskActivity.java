@@ -64,6 +64,14 @@ public class KioskActivity extends Activity {
         mResultMessageTextView = findViewById(R.id.kiosk_result_message);
         mTxCodeTextView = findViewById(R.id.kiosk_tx_code);
 
+        // Show the display name from the settings as a header, if set
+        TextView titleTextView = findViewById(R.id.kiosk_title);
+        String displayName = AccountStatus.displayName(this);
+        if (!displayName.isEmpty()) {
+            titleTextView.setText(displayName);
+            titleTextView.setVisibility(View.VISIBLE);
+        }
+
         // Load amounts from SharedPreferences
         loadAmountsFromPreferences();
 
