@@ -75,14 +75,9 @@ public class MainActivity extends Activity {
         openKioskModeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (!SumUpAPI.isLoggedIn()) {
-                    mResultCode.setText(String.format("%s %s",getString(R.string.result_code),SumUpAPI.Response.ResultCode.ERROR_NOT_LOGGED_IN));
-                    mResultMessage.setText(String.format("%s %s",getString(R.string.message),getString(R.string.not_logged_in)));
-                    Toast.makeText(MainActivity.this, getString(R.string.not_logged_in), Toast.LENGTH_SHORT).show();
-                } else {
-                    Intent intent = new Intent(MainActivity.this, KioskActivity.class);
-                    startActivity(intent);
-                }
+                // Open the kiosk even when logged out: KioskActivity asks for the login itself
+                Intent intent = new Intent(MainActivity.this, KioskActivity.class);
+                startActivity(intent);
             }
         });
 
