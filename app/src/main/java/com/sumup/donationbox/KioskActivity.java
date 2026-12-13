@@ -3,6 +3,7 @@ package com.sumup.donationbox; // Use your actual package name
 import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -48,6 +49,21 @@ public class KioskActivity extends Activity {
     // Tapping an amount button asks for the login again.
     private boolean mLoginDeclined = false;
 
+    // Debug mode (settings): show result code, message and transaction code at the bottom
+    private boolean mDebugMode = false;
+
+    // Amount of the payment in progress, for the thank-you screen
+    private String mLastAmountText = null;
+
+    private View mFeedbackView;
+    private TextView mFeedbackIcon;
+    private TextView mFeedbackTitle;
+    private TextView mFeedbackSubtitle;
+
+    private static final long FEEDBACK_SUCCESS_MS = 4000L;
+    private static final long FEEDBACK_FAILURE_MS = 6000L;
+    private final Runnable mHideFeedbackTask = () -> mFeedbackView.setVisibility(View.GONE);
+
     // How often the card reader connection is refreshed while the kiosk is on screen
     private static final long PREPARE_READER_INTERVAL_MS = 5 * 60 * 1000L;
 
@@ -78,6 +94,20 @@ public class KioskActivity extends Activity {
         mResultMessageTextView = findViewById(R.id.kiosk_result_message);
         mTxCodeTextView = findViewById(R.id.kiosk_tx_code);
 
+        SharedPreferences prefs = getSharedPreferences(SettingsActivity.PREFS_NAME, MODE_PRIVATE);
+        mDebugMode = prefs.getBoolean(SettingsActivity.KEY_DEBUG_MODE, false);
+        findViewById(R.id.kiosk_debug_texts).setVisibility(mDebugMode ? View.VISIBLE : View.GONE);
+
+        // Payment feedback overlay: tap anywhere to close it early
+        mFeedbackView = findViewById(R.id.kiosk_feedback);
+        mFeedbackIcon = findViewById(R.id.kiosk_feedback_icon);
+        mFeedbackTitle = findViewById(R.id.kiosk_feedback_title);
+        mFeedbackSubtitle = findViewById(R.id.kiosk_feedback_subtitle);
+        mFeedbackView.setOnClickListener(v -> {
+            mHandler.removeCallbacks(mHideFeedbackTask);
+            mFeedbackView.setVisibility(View.GONE);
+        });
+
         // Show the display name from the settings as a header, if set
         TextView titleTextView = findViewById(R.id.kiosk_title);
         String displayName = AccountStatus.displayName(this);
@@ -94,12 +124,17 @@ public class KioskActivity extends Activity {
         mChargeAmount2Button = findViewById(R.id.button_charge_amount_2);
         mChargeAmount3Button = findViewById(R.id.button_charge_amount_3);
 
+        // Button colours from the settings
+        ButtonColors.apply(mChargeAmount1Button, prefs.getString(SettingsActivity.KEY_COLOR_1, ButtonColors.DEFAULT_1));
+        ButtonColors.apply(mChargeAmount2Button, prefs.getString(SettingsActivity.KEY_COLOR_2, ButtonColors.DEFAULT_2));
+        ButtonColors.apply(mChargeAmount3Button, prefs.getString(SettingsActivity.KEY_COLOR_3, ButtonColors.DEFAULT_3));
+
         mChargeAmount1Button.setOnClickListener(v -> initiatePayment(AMOUNT_1));
         mChargeAmount2Button.setOnClickListener(v -> initiatePayment(AMOUNT_2));
         mChargeAmount3Button.setOnClickListener(v -> initiatePayment(AMOUNT_3));
 
         // Exit for devices with gesture navigation (no long-pressable Back key):
-        // long press on the status text area at the bottom of the screen.
+        // long press on the bottom edge of the screen (the status area).
         View statusArea = findViewById(R.id.kiosk_status_area);
         statusArea.setOnLongClickListener(v -> {
             exitKiosk();
@@ -180,6 +215,7 @@ public class KioskActivity extends Activity {
             return;
         }
 
+        mLastAmountText = amount.toPlainString() + " " + mPaymentCurrency.name();
         updateCurrencyAndButtons();
 
         SumUpPayment payment = SumUpPayment.builder()
@@ -224,21 +260,55 @@ public class KioskActivity extends Activity {
                 mTxCodeTextView.setText(String.format("%s %s", getText(R.string.transaction_code),
                         txCode == null ? getText(R.string.not_available) : txCode));
 
-                // The session expired on the server side: log in again
-                if (sumUpResult == SumUpAPI.Response.ResultCode.ERROR_NOT_LOGGED_IN
+                if (sumUpResult == SumUpAPI.Response.ResultCode.SUCCESSFUL) {
+                    showPaymentFeedback(true);
+                } else if (sumUpResult == SumUpAPI.Response.ResultCode.ERROR_NOT_LOGGED_IN
                         || sumUpResult == SumUpAPI.Response.ResultCode.ERROR_INVALID_TOKEN) {
+                    // The session expired on the server side: log in again
                     mLoginDeclined = false;
                     requestLogin();
+                } else {
+                    showPaymentFeedback(false);
                 }
             } else {
                 mResultMessageTextView.setText(String.format("%s %s", getText(R.string.message), getText(R.string.payment_no_data)));
                 mResultCodeTextView.setText(String.format("%s %d", getText(R.string.result_code), resultCode));
+                showPaymentFeedback(false);
             }
         }
     }
 
     private void showMessage(String message) {
         mResultMessageTextView.setText(String.format("%s %s", getText(R.string.message), message));
+        if (!mDebugMode) {
+            // The result texts are hidden outside debug mode: show the message as a toast
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * Full-screen feedback for the donor: green tick and thank you, or red cross on failure.
+     * Closes by itself after a few seconds or on tap.
+     */
+    private void showPaymentFeedback(boolean success) {
+        GradientDrawable circle = new GradientDrawable();
+        circle.setShape(GradientDrawable.OVAL);
+        circle.setColor(success ? 0xFF43A047 : 0xFFE53935);
+        mFeedbackIcon.setBackground(circle);
+        mFeedbackIcon.setText(success ? "\u2713" : "\u2715");
+
+        if (success) {
+            mFeedbackTitle.setText(R.string.payment_success_title);
+            mFeedbackSubtitle.setText(mLastAmountText == null ? ""
+                    : getString(R.string.payment_success_subtitle, mLastAmountText));
+        } else {
+            mFeedbackTitle.setText(R.string.payment_failed_title);
+            mFeedbackSubtitle.setText(R.string.payment_failed_subtitle);
+        }
+
+        mFeedbackView.setVisibility(View.VISIBLE);
+        mHandler.removeCallbacks(mHideFeedbackTask);
+        mHandler.postDelayed(mHideFeedbackTask, success ? FEEDBACK_SUCCESS_MS : FEEDBACK_FAILURE_MS);
     }
 
     private void resetResultViews() {

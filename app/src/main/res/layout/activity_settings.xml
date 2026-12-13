@@ -76,13 +76,28 @@
             android:text="@string/button_1_amount"
             android:textSize="16sp" />
 
-        <EditText
-            android:id="@+id/edit_amount_1"
+        <!-- Amount and button colour side by side -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:hint="@string/enter_amount"
-            android:inputType="numberDecimal" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/edit_amount_1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/enter_amount"
+                android:inputType="numberDecimal" />
+
+            <Spinner
+                android:id="@+id/spinner_color_1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/button_color" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -90,13 +105,28 @@
             android:text="@string/button_2_amount"
             android:textSize="16sp" />
 
-        <EditText
-            android:id="@+id/edit_amount_2"
+        <!-- Amount and button colour side by side -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:hint="@string/enter_amount"
-            android:inputType="numberDecimal" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/edit_amount_2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/enter_amount"
+                android:inputType="numberDecimal" />
+
+            <Spinner
+                android:id="@+id/spinner_color_2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/button_color" />
+        </LinearLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -104,12 +134,28 @@
             android:text="@string/button_3_amount"
             android:textSize="16sp" />
 
-        <EditText
-            android:id="@+id/edit_amount_3"
+        <!-- Amount and button colour side by side -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="@string/enter_amount"
-            android:inputType="numberDecimal" />
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/edit_amount_3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/enter_amount"
+                android:inputType="numberDecimal" />
+
+            <Spinner
+                android:id="@+id/spinner_color_3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/button_color" />
+        </LinearLayout>
 
         <!-- ===== Kiosk mode ===== -->
         <TextView
@@ -123,7 +169,15 @@
             android:text="@string/auto_start_kiosk"
             android:textSize="16sp" />
 
-        <!-- Saves the affiliate key and the amounts -->
+        <Switch
+            android:id="@+id/switch_debug_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/debug_mode"
+            android:textSize="16sp" />
+
+        <!-- Saves the display name, the affiliate key, the amounts and the colours -->
         <Button
             android:id="@+id/button_save_settings"
             android:layout_width="match_parent"

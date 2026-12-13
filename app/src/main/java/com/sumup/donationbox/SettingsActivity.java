@@ -4,8 +4,10 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -15,8 +17,8 @@ import com.sumup.merchant.reader.api.SumUpLogin;
 
 /**
  * Settings, in sections: SumUp account, card reader, donation amounts, kiosk mode.
- * Login/logout, the card reader page and the auto-start switch act immediately;
- * the Save button stores the display name, the affiliate key and the amounts.
+ * Login/logout, the card reader page and the switches act immediately;
+ * the Save button stores the display name, the affiliate key, the amounts and the button colours.
  */
 public class SettingsActivity extends Activity {
 
@@ -30,6 +32,9 @@ public class SettingsActivity extends Activity {
     private EditText editDisplayName;
     private TextView textAccountStatus;
     private Button loginLogoutButton;
+    private Spinner spinnerColor1;
+    private Spinner spinnerColor2;
+    private Spinner spinnerColor3;
 
     // Constants for SharedPreferences
     public static final String PREFS_NAME = "DonationBoxPrefs";
@@ -37,6 +42,10 @@ public class SettingsActivity extends Activity {
     public static final String KEY_AMOUNT_2 = "amount_2";
     public static final String KEY_AMOUNT_3 = "amount_3";
     public static final String KEY_AUTO_START_KIOSK = "auto_start_kiosk";
+    public static final String KEY_DEBUG_MODE = "debug_mode";
+    public static final String KEY_COLOR_1 = "color_1";
+    public static final String KEY_COLOR_2 = "color_2";
+    public static final String KEY_COLOR_3 = "color_3";
 
     public static final String KEY_AFFILIATE_ID = "affiliate_id";
     public static final String KEY_DISPLAY_NAME = "display_name";
@@ -63,6 +72,19 @@ public class SettingsActivity extends Activity {
         loginLogoutButton = findViewById(R.id.button_login_logout);
         Button cardReaderButton = findViewById(R.id.button_card_reader_page);
         Switch autoStartSwitch = findViewById(R.id.switch_auto_start_kiosk);
+        Switch debugSwitch = findViewById(R.id.switch_debug_mode);
+        spinnerColor1 = findViewById(R.id.spinner_color_1);
+        spinnerColor2 = findViewById(R.id.spinner_color_2);
+        spinnerColor3 = findViewById(R.id.spinner_color_3);
+
+        // Colour pickers: same preset list for all three buttons
+        String[] colorNames = ButtonColors.names(this);
+        for (Spinner spinner : new Spinner[]{spinnerColor1, spinnerColor2, spinnerColor3}) {
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                    android.R.layout.simple_spinner_item, colorNames);
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+            spinner.setAdapter(adapter);
+        }
         Button saveButton = findViewById(R.id.button_save_settings);
 
         // Load current values from SharedPreferences (only on first creation,
@@ -76,6 +98,11 @@ public class SettingsActivity extends Activity {
         autoStartSwitch.setChecked(getPrefs().getBoolean(KEY_AUTO_START_KIOSK, false));
         autoStartSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
                 getPrefs().edit().putBoolean(KEY_AUTO_START_KIOSK, isChecked).apply());
+
+        // Debug mode: shows result code, message and transaction code on the kiosk screen
+        debugSwitch.setChecked(getPrefs().getBoolean(KEY_DEBUG_MODE, false));
+        debugSwitch.setOnCheckedChangeListener((buttonView, isChecked) ->
+                getPrefs().edit().putBoolean(KEY_DEBUG_MODE, isChecked).apply());
 
         loginLogoutButton.setOnClickListener(v -> {
             if (SumUpAPI.isLoggedIn()) {
@@ -166,6 +193,10 @@ public class SettingsActivity extends Activity {
         editAmount3.setText(amount3);
         editAffiliateKey.setText(currentAffiliateKey);
         editDisplayName.setText(prefs.getString(KEY_DISPLAY_NAME, ""));
+
+        spinnerColor1.setSelection(ButtonColors.indexOf(prefs.getString(KEY_COLOR_1, ButtonColors.DEFAULT_1)));
+        spinnerColor2.setSelection(ButtonColors.indexOf(prefs.getString(KEY_COLOR_2, ButtonColors.DEFAULT_2)));
+        spinnerColor3.setSelection(ButtonColors.indexOf(prefs.getString(KEY_COLOR_3, ButtonColors.DEFAULT_3)));
     }
 
     private void saveSettings() {
@@ -195,6 +226,9 @@ public class SettingsActivity extends Activity {
         editor.putString(KEY_AMOUNT_3, amount3);
         editor.putString(KEY_AFFILIATE_ID, affiliateKey);
         editor.putString(KEY_DISPLAY_NAME, editDisplayName.getText().toString().trim());
+        editor.putString(KEY_COLOR_1, ButtonColors.KEYS[spinnerColor1.getSelectedItemPosition()]);
+        editor.putString(KEY_COLOR_2, ButtonColors.KEYS[spinnerColor2.getSelectedItemPosition()]);
+        editor.putString(KEY_COLOR_3, ButtonColors.KEYS[spinnerColor3.getSelectedItemPosition()]);
 
         // Apply changes
         if (editor.commit()) {

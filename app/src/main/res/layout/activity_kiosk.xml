@@ -1,109 +1,134 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp"
-    tools:context=".KioskActivity"
-    android:keepScreenOn="true">
+    android:keepScreenOn="true"
+    tools:context=".KioskActivity">
 
-<!--    <TextView-->
-<!--        android:id="@+id/kiosk_title"-->
-<!--        android:layout_width="wrap_content"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:text="Kiosk Mode Payment"-->
-<!--        android:textSize="24sp"-->
-<!--        android:layout_gravity="center"-->
-<!--        android:layout_marginBottom="16dp"/>-->
-
-    <!-- Display name from the settings; hidden when not set -->
-    <TextView
-        android:id="@+id/kiosk_title"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingTop="16dp"
+        android:paddingRight="16dp">
+
+        <!-- Display name from the settings; hidden when not set -->
+        <TextView
+            android:id="@+id/kiosk_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <!-- Payment buttons fill all the remaining space; colours are set from the settings -->
+        <LinearLayout
+            android:id="@+id/payment_buttons_layout"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/button_charge_amount_1"
+                style="@style/KioskPaymentButton" />
+
+            <Button
+                android:id="@+id/button_charge_amount_2"
+                style="@style/KioskPaymentButton" />
+
+            <Button
+                android:id="@+id/button_charge_amount_3"
+                style="@style/KioskPaymentButton" />
+        </LinearLayout>
+
+        <!-- Exit area: long press leaves the kiosk. Always present (at least a thin strip
+             at the bottom edge); the result texts inside are shown only in debug mode. -->
+        <LinearLayout
+            android:id="@+id/kiosk_status_area"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:longClickable="true"
+            android:minHeight="32dp"
+            android:orientation="vertical"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:id="@+id/kiosk_debug_texts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/kiosk_result_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/result_code"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/kiosk_result_message"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/message"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/kiosk_tx_code"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/transaction_code"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Full-screen feedback after a payment: green tick + thank you, or red cross on failure.
+         Hidden by default; tap to close, closes by itself after a few seconds. -->
+    <LinearLayout
+        android:id="@+id/kiosk_feedback"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F2FFFFFF"
+        android:clickable="true"
+        android:focusable="true"
         android:gravity="center"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:visibility="gone" />
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
 
-    <LinearLayout
-        android:id="@+id/payment_buttons_layout"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="5"
-        android:orientation="vertical">
+        <TextView
+            android:id="@+id/kiosk_feedback_icon"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:gravity="center"
+            android:textColor="#FFFFFF"
+            android:textSize="96sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/button_charge_amount_1"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:layout_weight="1"
-            android:background="@drawable/rounded_button_blue"
-            android:text="AMOUNT_1"
-            android:textSize="@dimen/action_bar_height" />
+        <TextView
+            android:id="@+id/kiosk_feedback_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:textColor="#212121"
+            android:textSize="40sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/button_charge_amount_2"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:layout_weight="1"
-            android:background="@drawable/rounded_button_gold"
-            android:text="AMOUNT_2"
-            android:textSize="@dimen/action_bar_height" />
-
-        <Button
-            android:id="@+id/button_charge_amount_3"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:layout_weight="1"
-            android:background="@drawable/rounded_button_blue"
-            android:text="AMOUNT_3"
-            android:textSize="@dimen/action_bar_height" />
+        <TextView
+            android:id="@+id/kiosk_feedback_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textColor="#616161"
+            android:textSize="20sp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/kiosk_status_area"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_weight="0"
-        android:longClickable="true"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/kiosk_result_code"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/result_code"
-            android:textSize="16sp" />
-
-        <TextView
-            android:id="@+id/kiosk_result_message"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/message"
-            android:textSize="16sp"/>
-
-        <TextView
-            android:id="@+id/kiosk_tx_code"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/transaction_code"
-            android:textSize="16sp"/>
-
-<!--        <TextView-->
-<!--            android:id="@+id/kiosk_tx_info"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="Transaction Info:"-->
-<!--            android:textSize="16sp"/>-->
-    </LinearLayout>
-
-</LinearLayout>
+</FrameLayout>
