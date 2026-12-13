@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">Sikeresen kijelentkezett!</string>
+    <string name="login_button_text">Bejelentkezés</string>
+    <string name="settings_button_text">Beállítások</string>
+    <string name="open_kiosk_mode_button_text">Kirakat mód</string>
+    <string name="log_merchant">Kereskedő adatok</string>
+    <string name="prepare_card_terminal">Kártyaolvasó ébresztése</string>
+    <string name="loggout_button_text">Kijelentkezés</string>
+    <string name="card_reader_settings">Kártyaolvasó beállítások</string>
+    <string name="result_code">Eredmény kód:</string>
+    <string name="currency">Pénznem:</string>
+    <string name="message">Üzenet:</string>
+    <string name="not_logged_in">Nincs bejelentkezve.</string>
+    <string name="merchant_code">Kereskedő azonosító:</string>
+    <string name="transaction_code">Tranzakció azonosító:</string>
+    <string name="receipt_sent">Nyugta küldve:</string>
+    <string name="transaction_info">Tranzakció adatok</string>
+    <string name="invalid_amount_input">Valódi értékeket adjon meg</string>
+    <string name="settings_saved">Beállítások sikeresen mentve.</string>
+    <string name="settings_save_failed">Nem sikerült menteni.</string>
+    <string name="donation_amount_settings">Adomány összegek beállítása</string>
+    <string name="enter_amount">Adja meg az összeget</string>
+    <string name="button_1_amount">1. gomb összeg:</string>
+    <string name="button_2_amount">2. gomb összeg:</string>
+    <string name="button_3_amount">3. gomb összeg:</string>
+    <string name="button_save_settings">Mentés</string>
+    <string name="affiliate_settings">Partner Beállítások</string>
+    <string name="affiliate_id">Partner Kulcs</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">A Partner Kulcs nem tűnik megfelelőnek</string>
+    <string name="affiliate_id_not_set">A Partner Kulcs nincs beálíltva</string>
+    <string name="affiliate_id_changed">Megváltozott a Partner Kulcs, lépjen be újra!</string>
+    <string name="kiosk_tap_to_login">Nincs bejelentkezve a SumUp-ba. Érintsen meg egy összeget a bejelentkezéshez.</string>
+    <string name="kiosk_exit_hint">A kilépéshez nyomja hosszan az alsó szöveget.</string>
+    <string name="payment_no_data">A fizetés nem adott vissza adatot.</string>
+    <string name="not_available">nincs</string>
+    <string name="kiosk_mode_title">Kirakat mód</string>
+</resources>

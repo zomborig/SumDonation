@@ -4,38 +4,68 @@ android {
     compileSdkVersion 33
 
     defaultConfig {
-        applicationId "com.sumup.sdksampleapp"
+        applicationId "com.church.donationbox" // Ensure this is your actual application ID
         minSdkVersion 26
         targetSdkVersion 33
         versionCode 1
-        versionName "5.0.3"
+        versionName "5.0.3" // You can update this as you release new versions
     }
 
     packagingOptions {
+        // These exclusions are often necessary to avoid conflicts with multiple libraries
+        // including the same files, especially older or utility libraries.
         exclude 'META-INF/services/javax.annotation.processing.Processor'
         exclude 'META-INF/LICENSE'
         exclude 'META-INF/NOTICE'
+        // If you still face issues with duplicate files, you might need to add more specific excludes here,
+        // for example: exclude 'META-INF/DEPENDENCIES' or 'META-INF/AL2.0', 'META-INF/LGPL2.1'
     }
 
     compileOptions {
         coreLibraryDesugaringEnabled true
+        // Setting source and target compatibility to Java 11
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11
     }
 
     buildTypes {
         debug {
-            // All ProGuard rules required by the SumUp SDK are packaged with the library
+            // All ProGuard rules required by the SumUp SDK are packaged with the library.
+            // Enabling minify and ProGuard for debug builds is unusual unless specifically needed
+            // for testing release configurations. Typically, this is only for `release` build type.
+            minifyEnabled true // Consider setting this to `false` for faster debug builds
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+        release {
             minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android.txt')
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.debug
+            // You might want to add other release-specific configurations here,
+            // like signingConfigs.
         }
     }
+    // It's good practice to define namespace if your AGP version supports it (usually AGP 7.0+)
+    // namespace "com.church.donationbox" // Uncomment and set if applicable
 }
 
 dependencies {
-    implementation 'com.google.android.gms:play-services-location:21.0.1'
+    // Google Play Services for location
+    implementation 'com.google.android.gms:play-services-location:21.0.1' // This version should be fine with compileSdk 33
 
+    // SumUp Merchant SDK
     implementation 'com.sumup:merchant-sdk:5.0.3'
 
-    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:1.1.5"
+    // AndroidX Libraries - Downgraded for compatibility with compileSdkVersion 33
+    implementation 'androidx.appcompat:appcompat:1.6.1' // Downgraded from 1.7.0
+    implementation 'com.google.android.material:material:1.9.0' // Downgraded from 1.12.0 (compatible with appcompat 1.6.1)
+    implementation 'androidx.activity:activity:1.6.1' // Downgraded from 1.10.1
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4' // Downgraded from 2.2.1 to a stable compatible version
+
+    // Core Library Desugaring for Java 8+ APIs on older Android versions
+    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:1.1.5" // This version is standard for desugaring
+
+    // It's common to also have core-ktx for Kotlin extensions if you use Kotlin,
+    // and its version should align with appcompat/activity.
+    // If you are not using Kotlin, you don't need it.
+    // implementation 'androidx.core:core-ktx:1.9.0' // Example if you were using Kotlin (aligns with 1.6.1 appcompat/activity roughly)
 }

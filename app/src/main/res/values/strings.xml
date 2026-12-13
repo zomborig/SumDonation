@@ -1,4 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SumUp SDK Sample App</string>
+    <string name="app_name">SumDonate</string>
+    <string name="logged_out_success">You\'ve been successfully logged out!</string>
+    <string name="login_button_text">Login</string>
+    <string name="settings_button_text">Settings</string>
+    <string name="open_kiosk_mode_button_text">Open Kiosk Mode</string>
+    <string name="log_merchant">Merchant data</string>
+    <string name="prepare_card_terminal">Prepare card terminal</string>
+    <string name="loggout_button_text">Logout</string>
+    <string name="card_reader_settings">Card reader settings</string>
+    <string name="result_code">Result code:</string>
+    <string name="currency">Currency:</string>
+    <string name="message">Message:</string>
+    <string name="not_logged_in">Not logged in.</string>
+    <string name="merchant_code">Merchant Code:</string>
+    <string name="transaction_code">Transaction Code:</string>
+    <string name="receipt_sent">Receipt sent:</string>
+    <string name="transaction_info">Transaction Info</string>
+    <string name="invalid_amount_input">Please enter valid amounts</string>
+    <string name="settings_saved">Settings saved successfully</string>
+    <string name="settings_save_failed">Failed to save settings</string>
+    <string name="donation_amount_settings">Donation Amount Settings</string>
+    <string name="button_1_amount">Button 1 Amount:</string>
+    <string name="enter_amount">Enter amount</string>
+    <string name="button_2_amount">Button 2 Amount:</string>
+    <string name="button_3_amount">Button 3 Amount:</string>
+    <string name="button_save_settings">Save Settings</string>
+    <string name="affiliate_settings">Affiliate Settings</string>
+    <string name="affiliate_id">Affiliate Key</string>
+    <string name="affiliate_id_hint">https://developer.sumup.com/affiliate-keys</string>
+    <string name="invalid_affiliate_id_input">Affiliate key seems to be invalid</string>
+    <string name="affiliate_id_not_set">Affiliate KEY is not set</string>
+    <string name="affiliate_id_changed">Affiliate Key updated, re-login required!</string>
+    <string name="kiosk_tap_to_login">Not logged in to SumUp. Tap an amount to log in.</string>
+    <string name="kiosk_exit_hint">Long press the text at the bottom to exit.</string>
+    <string name="payment_no_data">The payment returned no data.</string>
+    <string name="not_available">N/A</string>
+    <string name="kiosk_mode_title">Kiosk Mode</string>
+
 </resources>
