@@ -21,7 +21,7 @@ android {
         minSdkVersion 26
         targetSdkVersion 33
         versionCode 1
-        versionName "5.0.3" // You can update this as you release new versions
+        versionName "1.0.0" // App version; raise versionCode as well for every release
 
         buildConfigField 'String', 'SUMUP_AFFILIATE_KEY', "\"${sumupAffiliateKey.replace('\\', '\\\\').replace('"', '\\"')}\""
     }
